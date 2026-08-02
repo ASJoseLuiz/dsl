@@ -22,16 +22,15 @@ public class NimaParser extends Parser {
 		T__24=25, T__25=26, T__26=27, T__27=28, T__28=29, T__29=30, T__30=31, 
 		T__31=32, T__32=33, T__33=34, T__34=35, T__35=36, T__36=37, T__37=38, 
 		T__38=39, T__39=40, T__40=41, T__41=42, T__42=43, T__43=44, T__44=45, 
-		T__45=46, T__46=47, T__47=48, T__48=49, T__49=50, T__50=51, T__51=52, 
-		T__52=53, T__53=54, T__54=55, T__55=56, T__56=57, T__57=58, T__58=59, 
-		T__59=60, T__60=61, WS=62, COMMENT=63, INT=64, FLOAT=65, STRING=66, ID=67;
+		T__45=46, T__46=47, T__47=48, T__48=49, WS=50, COMMENT=51, INT=52, FLOAT=53, 
+		STRING=54, ID=55;
 	public static final int
-		RULE_programa = 0, RULE_instrucao = 1, RULE_spawnOption = 2, RULE_cor = 3, 
-		RULE_boolLit = 4, RULE_tipo = 5, RULE_block = 6, RULE_shapeBody = 7, RULE_expr = 8;
+		RULE_programa = 0, RULE_instrucao = 1, RULE_spawnOption = 2, RULE_boolLit = 3, 
+		RULE_tipo = 4, RULE_block = 5, RULE_shapeBody = 6, RULE_expr = 7;
 	private static String[] makeRuleNames() {
 		return new String[] {
-			"programa", "instrucao", "spawnOption", "cor", "boolLit", "tipo", "block", 
-			"shapeBody", "expr"
+			"programa", "instrucao", "spawnOption", "boolLit", "tipo", "block", "shapeBody", 
+			"expr"
 		};
 	}
 	public static final String[] ruleNames = makeRuleNames();
@@ -41,17 +40,15 @@ public class NimaParser extends Parser {
 			null, "'let'", "'='", "';'", "'if'", "'else'", "'while'", "'for'", "'from'", 
 			"'to'", "'step'", "'shape'", "'('", "')'", "'spawn'", "'converge'", "'strength'", 
 			"'bounce'", "'maxVelocity'", "'wait'", "'radius'", "'velocity'", "'acceleration'", 
-			"'red'", "'blue'", "'purple'", "'white'", "'green'", "'yellow'", "'orange'", 
-			"'black'", "'cyan'", "'magenta'", "'pink'", "'gray'", "'true'", "'false'", 
-			"'int'", "'float'", "'string'", "'{'", "'}'", "'-'", "'sin'", "'cos'", 
-			"'sqrt'", "'abs'", "'pow'", "','", "'*'", "'/'", "'+'", "'<'", "'>'", 
-			"'=='", "'!='", "'>='", "'<='", "'not'", "'and'", "'or'", "'pi'"
+			"'true'", "'false'", "'int'", "'float'", "'string'", "'{'", "'}'", "'-'", 
+			"'sin'", "'cos'", "'sqrt'", "'abs'", "'pow'", "','", "'*'", "'/'", "'+'", 
+			"'<'", "'>'", "'=='", "'!='", "'>='", "'<='", "'not'", "'and'", "'or'", 
+			"'pi'"
 		};
 	}
 	private static final String[] _LITERAL_NAMES = makeLiteralNames();
 	private static String[] makeSymbolicNames() {
 		return new String[] {
-			null, null, null, null, null, null, null, null, null, null, null, null, 
 			null, null, null, null, null, null, null, null, null, null, null, null, 
 			null, null, null, null, null, null, null, null, null, null, null, null, 
 			null, null, null, null, null, null, null, null, null, null, null, null, 
@@ -131,21 +128,21 @@ public class NimaParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(21);
+			setState(19);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << T__0) | (1L << T__3) | (1L << T__5) | (1L << T__6) | (1L << T__10) | (1L << T__13) | (1L << T__14) | (1L << T__16) | (1L << T__17) | (1L << T__18))) != 0) || _la==ID) {
+			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << T__0) | (1L << T__3) | (1L << T__5) | (1L << T__6) | (1L << T__10) | (1L << T__13) | (1L << T__14) | (1L << T__16) | (1L << T__17) | (1L << T__18) | (1L << ID))) != 0)) {
 				{
 				{
-				setState(18);
+				setState(16);
 				instrucao();
 				}
 				}
-				setState(23);
+				setState(21);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			}
-			setState(24);
+			setState(22);
 			match(EOF);
 			}
 		}
@@ -278,24 +275,24 @@ public class NimaParser extends Parser {
 		enterRule(_localctx, 2, RULE_instrucao);
 		int _la;
 		try {
-			setState(110);
+			setState(108);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case T__0:
 				_localctx = new DeclaracaoContext(_localctx);
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(26);
+				setState(24);
 				match(T__0);
-				setState(27);
+				setState(25);
 				tipo();
-				setState(28);
+				setState(26);
 				match(ID);
-				setState(29);
+				setState(27);
 				match(T__1);
-				setState(30);
+				setState(28);
 				expr(0);
-				setState(31);
+				setState(29);
 				match(T__2);
 				}
 				break;
@@ -303,13 +300,13 @@ public class NimaParser extends Parser {
 				_localctx = new AtribuicaoContext(_localctx);
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(33);
+				setState(31);
 				match(ID);
-				setState(34);
+				setState(32);
 				match(T__1);
-				setState(35);
+				setState(33);
 				expr(0);
-				setState(36);
+				setState(34);
 				match(T__2);
 				}
 				break;
@@ -317,20 +314,20 @@ public class NimaParser extends Parser {
 				_localctx = new SeSenaoContext(_localctx);
 				enterOuterAlt(_localctx, 3);
 				{
-				setState(38);
+				setState(36);
 				match(T__3);
-				setState(39);
+				setState(37);
 				expr(0);
-				setState(40);
+				setState(38);
 				block();
-				setState(43);
+				setState(41);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 				if (_la==T__4) {
 					{
-					setState(41);
+					setState(39);
 					match(T__4);
-					setState(42);
+					setState(40);
 					block();
 					}
 				}
@@ -341,11 +338,11 @@ public class NimaParser extends Parser {
 				_localctx = new EnquantoContext(_localctx);
 				enterOuterAlt(_localctx, 4);
 				{
-				setState(45);
+				setState(43);
 				match(T__5);
-				setState(46);
+				setState(44);
 				expr(0);
-				setState(47);
+				setState(45);
 				block();
 				}
 				break;
@@ -353,31 +350,31 @@ public class NimaParser extends Parser {
 				_localctx = new ParaIntervaloContext(_localctx);
 				enterOuterAlt(_localctx, 5);
 				{
-				setState(49);
+				setState(47);
 				match(T__6);
-				setState(50);
+				setState(48);
 				match(ID);
-				setState(51);
+				setState(49);
 				match(T__7);
+				setState(50);
+				expr(0);
+				setState(51);
+				match(T__8);
 				setState(52);
 				expr(0);
-				setState(53);
-				match(T__8);
-				setState(54);
-				expr(0);
-				setState(57);
+				setState(55);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 				if (_la==T__9) {
 					{
-					setState(55);
+					setState(53);
 					match(T__9);
-					setState(56);
+					setState(54);
 					expr(0);
 					}
 				}
 
-				setState(59);
+				setState(57);
 				block();
 				}
 				break;
@@ -385,17 +382,17 @@ public class NimaParser extends Parser {
 				_localctx = new DeclaracaoShapeContext(_localctx);
 				enterOuterAlt(_localctx, 6);
 				{
-				setState(61);
+				setState(59);
 				match(T__10);
+				setState(60);
+				match(ID);
+				setState(61);
+				match(T__11);
 				setState(62);
 				match(ID);
 				setState(63);
-				match(T__11);
-				setState(64);
-				match(ID);
-				setState(65);
 				match(T__12);
-				setState(66);
+				setState(64);
 				shapeBody();
 				}
 				break;
@@ -403,29 +400,29 @@ public class NimaParser extends Parser {
 				_localctx = new SpawnContext(_localctx);
 				enterOuterAlt(_localctx, 7);
 				{
-				setState(67);
+				setState(65);
 				match(T__13);
-				setState(68);
+				setState(66);
 				match(T__11);
-				setState(69);
+				setState(67);
 				expr(0);
-				setState(70);
+				setState(68);
 				match(T__12);
-				setState(74);
+				setState(72);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 				while ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << T__19) | (1L << T__20) | (1L << T__21))) != 0)) {
 					{
 					{
-					setState(71);
+					setState(69);
 					spawnOption();
 					}
 					}
-					setState(76);
+					setState(74);
 					_errHandler.sync(this);
 					_la = _input.LA(1);
 				}
-				setState(77);
+				setState(75);
 				match(T__2);
 				}
 				break;
@@ -433,35 +430,35 @@ public class NimaParser extends Parser {
 				_localctx = new ConvergeContext(_localctx);
 				enterOuterAlt(_localctx, 8);
 				{
-				setState(79);
+				setState(77);
 				match(T__14);
-				setState(80);
+				setState(78);
 				match(ID);
-				setState(86);
+				setState(84);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 				if (_la==T__7) {
 					{
-					setState(81);
+					setState(79);
 					match(T__7);
-					setState(82);
+					setState(80);
 					expr(0);
-					setState(83);
+					setState(81);
 					match(T__8);
-					setState(84);
+					setState(82);
 					expr(0);
 					}
 				}
 
-				setState(88);
+				setState(86);
 				match(T__15);
-				setState(89);
+				setState(87);
 				match(T__11);
-				setState(90);
+				setState(88);
 				expr(0);
-				setState(91);
+				setState(89);
 				match(T__12);
-				setState(92);
+				setState(90);
 				match(T__2);
 				}
 				break;
@@ -469,11 +466,11 @@ public class NimaParser extends Parser {
 				_localctx = new BounceContext(_localctx);
 				enterOuterAlt(_localctx, 9);
 				{
-				setState(94);
+				setState(92);
 				match(T__16);
-				setState(95);
+				setState(93);
 				boolLit();
-				setState(96);
+				setState(94);
 				match(T__2);
 				}
 				break;
@@ -481,15 +478,15 @@ public class NimaParser extends Parser {
 				_localctx = new MaxVelocityContext(_localctx);
 				enterOuterAlt(_localctx, 10);
 				{
-				setState(98);
+				setState(96);
 				match(T__17);
-				setState(99);
+				setState(97);
 				match(T__11);
-				setState(100);
+				setState(98);
 				expr(0);
-				setState(101);
+				setState(99);
 				match(T__12);
-				setState(102);
+				setState(100);
 				match(T__2);
 				}
 				break;
@@ -497,15 +494,15 @@ public class NimaParser extends Parser {
 				_localctx = new WaitContext(_localctx);
 				enterOuterAlt(_localctx, 11);
 				{
-				setState(104);
+				setState(102);
 				match(T__18);
-				setState(105);
+				setState(103);
 				match(T__11);
-				setState(106);
+				setState(104);
 				expr(0);
-				setState(107);
+				setState(105);
 				match(T__12);
-				setState(108);
+				setState(106);
 				match(T__2);
 				}
 				break;
@@ -538,87 +535,50 @@ public class NimaParser extends Parser {
 		SpawnOptionContext _localctx = new SpawnOptionContext(_ctx, getState());
 		enterRule(_localctx, 4, RULE_spawnOption);
 		try {
-			setState(127);
+			setState(125);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case T__19:
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(112);
+				setState(110);
 				match(T__19);
-				setState(113);
+				setState(111);
 				match(T__11);
-				setState(114);
+				setState(112);
 				expr(0);
-				setState(115);
+				setState(113);
 				match(T__12);
 				}
 				break;
 			case T__20:
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(117);
+				setState(115);
 				match(T__20);
-				setState(118);
+				setState(116);
 				match(T__11);
-				setState(119);
+				setState(117);
 				expr(0);
-				setState(120);
+				setState(118);
 				match(T__12);
 				}
 				break;
 			case T__21:
 				enterOuterAlt(_localctx, 3);
 				{
-				setState(122);
+				setState(120);
 				match(T__21);
-				setState(123);
+				setState(121);
 				match(T__11);
-				setState(124);
+				setState(122);
 				expr(0);
-				setState(125);
+				setState(123);
 				match(T__12);
 				}
 				break;
 			default:
 				throw new NoViableAltException(this);
-			}
-		}
-		catch (RecognitionException re) {
-			_localctx.exception = re;
-			_errHandler.reportError(this, re);
-			_errHandler.recover(this, re);
-		}
-		finally {
-			exitRule();
-		}
-		return _localctx;
-	}
-
-	public static class CorContext extends ParserRuleContext {
-		public CorContext(ParserRuleContext parent, int invokingState) {
-			super(parent, invokingState);
-		}
-		@Override public int getRuleIndex() { return RULE_cor; }
-	}
-
-	public final CorContext cor() throws RecognitionException {
-		CorContext _localctx = new CorContext(_ctx, getState());
-		enterRule(_localctx, 6, RULE_cor);
-		int _la;
-		try {
-			enterOuterAlt(_localctx, 1);
-			{
-			setState(129);
-			_la = _input.LA(1);
-			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << T__22) | (1L << T__23) | (1L << T__24) | (1L << T__25) | (1L << T__26) | (1L << T__27) | (1L << T__28) | (1L << T__29) | (1L << T__30) | (1L << T__31) | (1L << T__32) | (1L << T__33))) != 0)) ) {
-			_errHandler.recoverInline(this);
-			}
-			else {
-				if ( _input.LA(1)==Token.EOF ) matchedEOF = true;
-				_errHandler.reportMatch(this);
-				consume();
-			}
 			}
 		}
 		catch (RecognitionException re) {
@@ -641,14 +601,14 @@ public class NimaParser extends Parser {
 
 	public final BoolLitContext boolLit() throws RecognitionException {
 		BoolLitContext _localctx = new BoolLitContext(_ctx, getState());
-		enterRule(_localctx, 8, RULE_boolLit);
+		enterRule(_localctx, 6, RULE_boolLit);
 		int _la;
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(131);
+			setState(127);
 			_la = _input.LA(1);
-			if ( !(_la==T__34 || _la==T__35) ) {
+			if ( !(_la==T__22 || _la==T__23) ) {
 			_errHandler.recoverInline(this);
 			}
 			else {
@@ -678,14 +638,14 @@ public class NimaParser extends Parser {
 
 	public final TipoContext tipo() throws RecognitionException {
 		TipoContext _localctx = new TipoContext(_ctx, getState());
-		enterRule(_localctx, 10, RULE_tipo);
+		enterRule(_localctx, 8, RULE_tipo);
 		int _la;
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(133);
+			setState(129);
 			_la = _input.LA(1);
-			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << T__36) | (1L << T__37) | (1L << T__38))) != 0)) ) {
+			if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << T__24) | (1L << T__25) | (1L << T__26))) != 0)) ) {
 			_errHandler.recoverInline(this);
 			}
 			else {
@@ -721,29 +681,29 @@ public class NimaParser extends Parser {
 
 	public final BlockContext block() throws RecognitionException {
 		BlockContext _localctx = new BlockContext(_ctx, getState());
-		enterRule(_localctx, 12, RULE_block);
+		enterRule(_localctx, 10, RULE_block);
 		int _la;
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
+			setState(131);
+			match(T__27);
 			setState(135);
-			match(T__39);
-			setState(139);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << T__0) | (1L << T__3) | (1L << T__5) | (1L << T__6) | (1L << T__10) | (1L << T__13) | (1L << T__14) | (1L << T__16) | (1L << T__17) | (1L << T__18))) != 0) || _la==ID) {
+			while ((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << T__0) | (1L << T__3) | (1L << T__5) | (1L << T__6) | (1L << T__10) | (1L << T__13) | (1L << T__14) | (1L << T__16) | (1L << T__17) | (1L << T__18) | (1L << ID))) != 0)) {
 				{
 				{
-				setState(136);
+				setState(132);
 				instrucao();
 				}
 				}
-				setState(141);
+				setState(137);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 			}
-			setState(142);
-			match(T__40);
+			setState(138);
+			match(T__28);
 			}
 		}
 		catch (RecognitionException re) {
@@ -776,12 +736,20 @@ public class NimaParser extends Parser {
 
 	public final ShapeBodyContext shapeBody() throws RecognitionException {
 		ShapeBodyContext _localctx = new ShapeBodyContext(_ctx, getState());
-		enterRule(_localctx, 14, RULE_shapeBody);
+		enterRule(_localctx, 12, RULE_shapeBody);
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
+			setState(140);
+			match(T__27);
+			setState(141);
+			match(ID);
+			setState(142);
+			match(T__1);
+			setState(143);
+			expr(0);
 			setState(144);
-			match(T__39);
+			match(T__2);
 			setState(145);
 			match(ID);
 			setState(146);
@@ -791,15 +759,7 @@ public class NimaParser extends Parser {
 			setState(148);
 			match(T__2);
 			setState(149);
-			match(ID);
-			setState(150);
-			match(T__1);
-			setState(151);
-			expr(0);
-			setState(152);
-			match(T__2);
-			setState(153);
-			match(T__40);
+			match(T__28);
 			}
 		}
 		catch (RecognitionException re) {
@@ -937,14 +897,14 @@ public class NimaParser extends Parser {
 		int _parentState = getState();
 		ExprContext _localctx = new ExprContext(_ctx, _parentState);
 		ExprContext _prevctx = _localctx;
-		int _startState = 16;
-		enterRecursionRule(_localctx, 16, RULE_expr, _p);
+		int _startState = 14;
+		enterRecursionRule(_localctx, 14, RULE_expr, _p);
 		int _la;
 		try {
 			int _alt;
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(182);
+			setState(178);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case T__11:
@@ -953,36 +913,36 @@ public class NimaParser extends Parser {
 				_ctx = _localctx;
 				_prevctx = _localctx;
 
-				setState(156);
+				setState(152);
 				match(T__11);
-				setState(157);
+				setState(153);
 				expr(0);
-				setState(158);
+				setState(154);
 				match(T__12);
 				}
 				break;
-			case T__41:
+			case T__29:
 				{
 				_localctx = new NegativoContext(_localctx);
 				_ctx = _localctx;
 				_prevctx = _localctx;
-				setState(160);
-				match(T__41);
-				setState(161);
+				setState(156);
+				match(T__29);
+				setState(157);
 				expr(15);
 				}
 				break;
-			case T__42:
-			case T__43:
-			case T__44:
-			case T__45:
+			case T__30:
+			case T__31:
+			case T__32:
+			case T__33:
 				{
 				_localctx = new FuncaoContext(_localctx);
 				_ctx = _localctx;
 				_prevctx = _localctx;
-				setState(162);
+				setState(158);
 				_la = _input.LA(1);
-				if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << T__42) | (1L << T__43) | (1L << T__44) | (1L << T__45))) != 0)) ) {
+				if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << T__30) | (1L << T__31) | (1L << T__32) | (1L << T__33))) != 0)) ) {
 				_errHandler.recoverInline(this);
 				}
 				else {
@@ -990,51 +950,51 @@ public class NimaParser extends Parser {
 					_errHandler.reportMatch(this);
 					consume();
 				}
-				setState(163);
+				setState(159);
 				match(T__11);
-				setState(164);
+				setState(160);
 				expr(0);
-				setState(165);
+				setState(161);
 				match(T__12);
 				}
 				break;
-			case T__46:
+			case T__34:
 				{
 				_localctx = new PotenciaContext(_localctx);
 				_ctx = _localctx;
 				_prevctx = _localctx;
-				setState(167);
-				match(T__46);
-				setState(168);
+				setState(163);
+				match(T__34);
+				setState(164);
 				match(T__11);
-				setState(169);
+				setState(165);
 				expr(0);
-				setState(170);
-				match(T__47);
-				setState(171);
+				setState(166);
+				match(T__35);
+				setState(167);
 				expr(0);
-				setState(172);
+				setState(168);
 				match(T__12);
 				}
 				break;
-			case T__57:
+			case T__45:
 				{
 				_localctx = new NegacaoContext(_localctx);
 				_ctx = _localctx;
 				_prevctx = _localctx;
-				setState(174);
-				match(T__57);
-				setState(175);
+				setState(170);
+				match(T__45);
+				setState(171);
 				expr(9);
 				}
 				break;
-			case T__60:
+			case T__48:
 				{
 				_localctx = new PiContext(_localctx);
 				_ctx = _localctx;
 				_prevctx = _localctx;
-				setState(176);
-				match(T__60);
+				setState(172);
+				match(T__48);
 				}
 				break;
 			case INT:
@@ -1042,7 +1002,7 @@ public class NimaParser extends Parser {
 				_localctx = new InteiroContext(_localctx);
 				_ctx = _localctx;
 				_prevctx = _localctx;
-				setState(177);
+				setState(173);
 				match(INT);
 				}
 				break;
@@ -1051,7 +1011,7 @@ public class NimaParser extends Parser {
 				_localctx = new RealContext(_localctx);
 				_ctx = _localctx;
 				_prevctx = _localctx;
-				setState(178);
+				setState(174);
 				match(FLOAT);
 				}
 				break;
@@ -1060,19 +1020,19 @@ public class NimaParser extends Parser {
 				_localctx = new TextoContext(_localctx);
 				_ctx = _localctx;
 				_prevctx = _localctx;
-				setState(179);
+				setState(175);
 				match(STRING);
 				}
 				break;
-			case T__34:
-			case T__35:
+			case T__22:
+			case T__23:
 				{
 				_localctx = new BooleanoContext(_localctx);
 				_ctx = _localctx;
 				_prevctx = _localctx;
-				setState(180);
+				setState(176);
 				_la = _input.LA(1);
-				if ( !(_la==T__34 || _la==T__35) ) {
+				if ( !(_la==T__22 || _la==T__23) ) {
 				_errHandler.recoverInline(this);
 				}
 				else {
@@ -1087,7 +1047,7 @@ public class NimaParser extends Parser {
 				_localctx = new VariavelContext(_localctx);
 				_ctx = _localctx;
 				_prevctx = _localctx;
-				setState(181);
+				setState(177);
 				match(ID);
 				}
 				break;
@@ -1095,7 +1055,7 @@ public class NimaParser extends Parser {
 				throw new NoViableAltException(this);
 			}
 			_ctx.stop = _input.LT(-1);
-			setState(201);
+			setState(197);
 			_errHandler.sync(this);
 			_alt = getInterpreter().adaptivePredict(_input,10,_ctx);
 			while ( _alt!=2 && _alt!=org.antlr.v4.runtime.atn.ATN.INVALID_ALT_NUMBER ) {
@@ -1103,19 +1063,19 @@ public class NimaParser extends Parser {
 					if ( _parseListeners!=null ) triggerExitRuleEvent();
 					_prevctx = _localctx;
 					{
-					setState(199);
+					setState(195);
 					_errHandler.sync(this);
 					switch ( getInterpreter().adaptivePredict(_input,9,_ctx) ) {
 					case 1:
 						{
 						_localctx = new MultDivContext(new ExprContext(_parentctx, _parentState));
 						pushNewRecursionContext(_localctx, _startState, RULE_expr);
-						setState(184);
+						setState(180);
 						if (!(precpred(_ctx, 12))) throw new FailedPredicateException(this, "precpred(_ctx, 12)");
-						setState(185);
+						setState(181);
 						((MultDivContext)_localctx).op = _input.LT(1);
 						_la = _input.LA(1);
-						if ( !(_la==T__48 || _la==T__49) ) {
+						if ( !(_la==T__36 || _la==T__37) ) {
 							((MultDivContext)_localctx).op = (Token)_errHandler.recoverInline(this);
 						}
 						else {
@@ -1123,7 +1083,7 @@ public class NimaParser extends Parser {
 							_errHandler.reportMatch(this);
 							consume();
 						}
-						setState(186);
+						setState(182);
 						expr(13);
 						}
 						break;
@@ -1131,12 +1091,12 @@ public class NimaParser extends Parser {
 						{
 						_localctx = new SomaSubContext(new ExprContext(_parentctx, _parentState));
 						pushNewRecursionContext(_localctx, _startState, RULE_expr);
-						setState(187);
+						setState(183);
 						if (!(precpred(_ctx, 11))) throw new FailedPredicateException(this, "precpred(_ctx, 11)");
-						setState(188);
+						setState(184);
 						((SomaSubContext)_localctx).op = _input.LT(1);
 						_la = _input.LA(1);
-						if ( !(_la==T__41 || _la==T__50) ) {
+						if ( !(_la==T__29 || _la==T__38) ) {
 							((SomaSubContext)_localctx).op = (Token)_errHandler.recoverInline(this);
 						}
 						else {
@@ -1144,7 +1104,7 @@ public class NimaParser extends Parser {
 							_errHandler.reportMatch(this);
 							consume();
 						}
-						setState(189);
+						setState(185);
 						expr(12);
 						}
 						break;
@@ -1152,12 +1112,12 @@ public class NimaParser extends Parser {
 						{
 						_localctx = new ComparacaoContext(new ExprContext(_parentctx, _parentState));
 						pushNewRecursionContext(_localctx, _startState, RULE_expr);
-						setState(190);
+						setState(186);
 						if (!(precpred(_ctx, 10))) throw new FailedPredicateException(this, "precpred(_ctx, 10)");
-						setState(191);
+						setState(187);
 						((ComparacaoContext)_localctx).op = _input.LT(1);
 						_la = _input.LA(1);
-						if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << T__51) | (1L << T__52) | (1L << T__53) | (1L << T__54) | (1L << T__55) | (1L << T__56))) != 0)) ) {
+						if ( !((((_la) & ~0x3f) == 0 && ((1L << _la) & ((1L << T__39) | (1L << T__40) | (1L << T__41) | (1L << T__42) | (1L << T__43) | (1L << T__44))) != 0)) ) {
 							((ComparacaoContext)_localctx).op = (Token)_errHandler.recoverInline(this);
 						}
 						else {
@@ -1165,7 +1125,7 @@ public class NimaParser extends Parser {
 							_errHandler.reportMatch(this);
 							consume();
 						}
-						setState(192);
+						setState(188);
 						expr(11);
 						}
 						break;
@@ -1173,11 +1133,11 @@ public class NimaParser extends Parser {
 						{
 						_localctx = new ELogicoContext(new ExprContext(_parentctx, _parentState));
 						pushNewRecursionContext(_localctx, _startState, RULE_expr);
-						setState(193);
+						setState(189);
 						if (!(precpred(_ctx, 8))) throw new FailedPredicateException(this, "precpred(_ctx, 8)");
-						setState(194);
-						match(T__58);
-						setState(195);
+						setState(190);
+						match(T__46);
+						setState(191);
 						expr(9);
 						}
 						break;
@@ -1185,18 +1145,18 @@ public class NimaParser extends Parser {
 						{
 						_localctx = new OuLogicoContext(new ExprContext(_parentctx, _parentState));
 						pushNewRecursionContext(_localctx, _startState, RULE_expr);
-						setState(196);
+						setState(192);
 						if (!(precpred(_ctx, 7))) throw new FailedPredicateException(this, "precpred(_ctx, 7)");
-						setState(197);
-						match(T__59);
-						setState(198);
+						setState(193);
+						match(T__47);
+						setState(194);
 						expr(8);
 						}
 						break;
 					}
 					} 
 				}
-				setState(203);
+				setState(199);
 				_errHandler.sync(this);
 				_alt = getInterpreter().adaptivePredict(_input,10,_ctx);
 			}
@@ -1215,7 +1175,7 @@ public class NimaParser extends Parser {
 
 	public boolean sempred(RuleContext _localctx, int ruleIndex, int predIndex) {
 		switch (ruleIndex) {
-		case 8:
+		case 7:
 			return expr_sempred((ExprContext)_localctx, predIndex);
 		}
 		return true;
@@ -1237,70 +1197,69 @@ public class NimaParser extends Parser {
 	}
 
 	public static final String _serializedATN =
-		"\3\u608b\ua72a\u8133\ub9ed\u417c\u3be7\u7786\u5964\3E\u00cf\4\2\t\2\4"+
-		"\3\t\3\4\4\t\4\4\5\t\5\4\6\t\6\4\7\t\7\4\b\t\b\4\t\t\t\4\n\t\n\3\2\7\2"+
-		"\26\n\2\f\2\16\2\31\13\2\3\2\3\2\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3"+
-		"\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\5\3.\n\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3"+
-		"\3\3\3\3\3\3\3\3\3\5\3<\n\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3"+
-		"\3\3\3\3\3\7\3K\n\3\f\3\16\3N\13\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3"+
-		"\5\3Y\n\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3"+
-		"\3\3\3\3\3\3\3\3\3\3\3\3\3\3\5\3q\n\3\3\4\3\4\3\4\3\4\3\4\3\4\3\4\3\4"+
-		"\3\4\3\4\3\4\3\4\3\4\3\4\3\4\5\4\u0082\n\4\3\5\3\5\3\6\3\6\3\7\3\7\3\b"+
-		"\3\b\7\b\u008c\n\b\f\b\16\b\u008f\13\b\3\b\3\b\3\t\3\t\3\t\3\t\3\t\3\t"+
-		"\3\t\3\t\3\t\3\t\3\t\3\n\3\n\3\n\3\n\3\n\3\n\3\n\3\n\3\n\3\n\3\n\3\n\3"+
-		"\n\3\n\3\n\3\n\3\n\3\n\3\n\3\n\3\n\3\n\3\n\3\n\3\n\3\n\3\n\5\n\u00b9\n"+
-		"\n\3\n\3\n\3\n\3\n\3\n\3\n\3\n\3\n\3\n\3\n\3\n\3\n\3\n\3\n\3\n\7\n\u00ca"+
-		"\n\n\f\n\16\n\u00cd\13\n\3\n\2\3\22\13\2\4\6\b\n\f\16\20\22\2\t\3\2\31"+
-		"$\3\2%&\3\2\')\3\2-\60\3\2\63\64\4\2,,\65\65\3\2\66;\2\u00e6\2\27\3\2"+
-		"\2\2\4p\3\2\2\2\6\u0081\3\2\2\2\b\u0083\3\2\2\2\n\u0085\3\2\2\2\f\u0087"+
-		"\3\2\2\2\16\u0089\3\2\2\2\20\u0092\3\2\2\2\22\u00b8\3\2\2\2\24\26\5\4"+
-		"\3\2\25\24\3\2\2\2\26\31\3\2\2\2\27\25\3\2\2\2\27\30\3\2\2\2\30\32\3\2"+
-		"\2\2\31\27\3\2\2\2\32\33\7\2\2\3\33\3\3\2\2\2\34\35\7\3\2\2\35\36\5\f"+
-		"\7\2\36\37\7E\2\2\37 \7\4\2\2 !\5\22\n\2!\"\7\5\2\2\"q\3\2\2\2#$\7E\2"+
-		"\2$%\7\4\2\2%&\5\22\n\2&\'\7\5\2\2\'q\3\2\2\2()\7\6\2\2)*\5\22\n\2*-\5"+
-		"\16\b\2+,\7\7\2\2,.\5\16\b\2-+\3\2\2\2-.\3\2\2\2.q\3\2\2\2/\60\7\b\2\2"+
-		"\60\61\5\22\n\2\61\62\5\16\b\2\62q\3\2\2\2\63\64\7\t\2\2\64\65\7E\2\2"+
-		"\65\66\7\n\2\2\66\67\5\22\n\2\678\7\13\2\28;\5\22\n\29:\7\f\2\2:<\5\22"+
-		"\n\2;9\3\2\2\2;<\3\2\2\2<=\3\2\2\2=>\5\16\b\2>q\3\2\2\2?@\7\r\2\2@A\7"+
-		"E\2\2AB\7\16\2\2BC\7E\2\2CD\7\17\2\2Dq\5\20\t\2EF\7\20\2\2FG\7\16\2\2"+
-		"GH\5\22\n\2HL\7\17\2\2IK\5\6\4\2JI\3\2\2\2KN\3\2\2\2LJ\3\2\2\2LM\3\2\2"+
-		"\2MO\3\2\2\2NL\3\2\2\2OP\7\5\2\2Pq\3\2\2\2QR\7\21\2\2RX\7E\2\2ST\7\n\2"+
-		"\2TU\5\22\n\2UV\7\13\2\2VW\5\22\n\2WY\3\2\2\2XS\3\2\2\2XY\3\2\2\2YZ\3"+
-		"\2\2\2Z[\7\22\2\2[\\\7\16\2\2\\]\5\22\n\2]^\7\17\2\2^_\7\5\2\2_q\3\2\2"+
-		"\2`a\7\23\2\2ab\5\n\6\2bc\7\5\2\2cq\3\2\2\2de\7\24\2\2ef\7\16\2\2fg\5"+
-		"\22\n\2gh\7\17\2\2hi\7\5\2\2iq\3\2\2\2jk\7\25\2\2kl\7\16\2\2lm\5\22\n"+
-		"\2mn\7\17\2\2no\7\5\2\2oq\3\2\2\2p\34\3\2\2\2p#\3\2\2\2p(\3\2\2\2p/\3"+
-		"\2\2\2p\63\3\2\2\2p?\3\2\2\2pE\3\2\2\2pQ\3\2\2\2p`\3\2\2\2pd\3\2\2\2p"+
-		"j\3\2\2\2q\5\3\2\2\2rs\7\26\2\2st\7\16\2\2tu\5\22\n\2uv\7\17\2\2v\u0082"+
-		"\3\2\2\2wx\7\27\2\2xy\7\16\2\2yz\5\22\n\2z{\7\17\2\2{\u0082\3\2\2\2|}"+
-		"\7\30\2\2}~\7\16\2\2~\177\5\22\n\2\177\u0080\7\17\2\2\u0080\u0082\3\2"+
-		"\2\2\u0081r\3\2\2\2\u0081w\3\2\2\2\u0081|\3\2\2\2\u0082\7\3\2\2\2\u0083"+
-		"\u0084\t\2\2\2\u0084\t\3\2\2\2\u0085\u0086\t\3\2\2\u0086\13\3\2\2\2\u0087"+
-		"\u0088\t\4\2\2\u0088\r\3\2\2\2\u0089\u008d\7*\2\2\u008a\u008c\5\4\3\2"+
-		"\u008b\u008a\3\2\2\2\u008c\u008f\3\2\2\2\u008d\u008b\3\2\2\2\u008d\u008e"+
-		"\3\2\2\2\u008e\u0090\3\2\2\2\u008f\u008d\3\2\2\2\u0090\u0091\7+\2\2\u0091"+
-		"\17\3\2\2\2\u0092\u0093\7*\2\2\u0093\u0094\7E\2\2\u0094\u0095\7\4\2\2"+
-		"\u0095\u0096\5\22\n\2\u0096\u0097\7\5\2\2\u0097\u0098\7E\2\2\u0098\u0099"+
-		"\7\4\2\2\u0099\u009a\5\22\n\2\u009a\u009b\7\5\2\2\u009b\u009c\7+\2\2\u009c"+
-		"\21\3\2\2\2\u009d\u009e\b\n\1\2\u009e\u009f\7\16\2\2\u009f\u00a0\5\22"+
-		"\n\2\u00a0\u00a1\7\17\2\2\u00a1\u00b9\3\2\2\2\u00a2\u00a3\7,\2\2\u00a3"+
-		"\u00b9\5\22\n\21\u00a4\u00a5\t\5\2\2\u00a5\u00a6\7\16\2\2\u00a6\u00a7"+
-		"\5\22\n\2\u00a7\u00a8\7\17\2\2\u00a8\u00b9\3\2\2\2\u00a9\u00aa\7\61\2"+
-		"\2\u00aa\u00ab\7\16\2\2\u00ab\u00ac\5\22\n\2\u00ac\u00ad\7\62\2\2\u00ad"+
-		"\u00ae\5\22\n\2\u00ae\u00af\7\17\2\2\u00af\u00b9\3\2\2\2\u00b0\u00b1\7"+
-		"<\2\2\u00b1\u00b9\5\22\n\13\u00b2\u00b9\7?\2\2\u00b3\u00b9\7B\2\2\u00b4"+
-		"\u00b9\7C\2\2\u00b5\u00b9\7D\2\2\u00b6\u00b9\t\3\2\2\u00b7\u00b9\7E\2"+
-		"\2\u00b8\u009d\3\2\2\2\u00b8\u00a2\3\2\2\2\u00b8\u00a4\3\2\2\2\u00b8\u00a9"+
-		"\3\2\2\2\u00b8\u00b0\3\2\2\2\u00b8\u00b2\3\2\2\2\u00b8\u00b3\3\2\2\2\u00b8"+
-		"\u00b4\3\2\2\2\u00b8\u00b5\3\2\2\2\u00b8\u00b6\3\2\2\2\u00b8\u00b7\3\2"+
-		"\2\2\u00b9\u00cb\3\2\2\2\u00ba\u00bb\f\16\2\2\u00bb\u00bc\t\6\2\2\u00bc"+
-		"\u00ca\5\22\n\17\u00bd\u00be\f\r\2\2\u00be\u00bf\t\7\2\2\u00bf\u00ca\5"+
-		"\22\n\16\u00c0\u00c1\f\f\2\2\u00c1\u00c2\t\b\2\2\u00c2\u00ca\5\22\n\r"+
-		"\u00c3\u00c4\f\n\2\2\u00c4\u00c5\7=\2\2\u00c5\u00ca\5\22\n\13\u00c6\u00c7"+
-		"\f\t\2\2\u00c7\u00c8\7>\2\2\u00c8\u00ca\5\22\n\n\u00c9\u00ba\3\2\2\2\u00c9"+
-		"\u00bd\3\2\2\2\u00c9\u00c0\3\2\2\2\u00c9\u00c3\3\2\2\2\u00c9\u00c6\3\2"+
-		"\2\2\u00ca\u00cd\3\2\2\2\u00cb\u00c9\3\2\2\2\u00cb\u00cc\3\2\2\2\u00cc"+
-		"\23\3\2\2\2\u00cd\u00cb\3\2\2\2\r\27-;LXp\u0081\u008d\u00b8\u00c9\u00cb";
+		"\3\u608b\ua72a\u8133\ub9ed\u417c\u3be7\u7786\u5964\39\u00cb\4\2\t\2\4"+
+		"\3\t\3\4\4\t\4\4\5\t\5\4\6\t\6\4\7\t\7\4\b\t\b\4\t\t\t\3\2\7\2\24\n\2"+
+		"\f\2\16\2\27\13\2\3\2\3\2\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3"+
+		"\3\3\3\3\3\3\3\3\3\3\3\3\5\3,\n\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3"+
+		"\3\3\3\3\3\3\5\3:\n\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3"+
+		"\3\3\7\3I\n\3\f\3\16\3L\13\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\5\3W"+
+		"\n\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3\3"+
+		"\3\3\3\3\3\3\3\3\3\3\3\5\3o\n\3\3\4\3\4\3\4\3\4\3\4\3\4\3\4\3\4\3\4\3"+
+		"\4\3\4\3\4\3\4\3\4\3\4\5\4\u0080\n\4\3\5\3\5\3\6\3\6\3\7\3\7\7\7\u0088"+
+		"\n\7\f\7\16\7\u008b\13\7\3\7\3\7\3\b\3\b\3\b\3\b\3\b\3\b\3\b\3\b\3\b\3"+
+		"\b\3\b\3\t\3\t\3\t\3\t\3\t\3\t\3\t\3\t\3\t\3\t\3\t\3\t\3\t\3\t\3\t\3\t"+
+		"\3\t\3\t\3\t\3\t\3\t\3\t\3\t\3\t\3\t\3\t\3\t\5\t\u00b5\n\t\3\t\3\t\3\t"+
+		"\3\t\3\t\3\t\3\t\3\t\3\t\3\t\3\t\3\t\3\t\3\t\3\t\7\t\u00c6\n\t\f\t\16"+
+		"\t\u00c9\13\t\3\t\2\3\20\n\2\4\6\b\n\f\16\20\2\b\3\2\31\32\3\2\33\35\3"+
+		"\2!$\3\2\'(\4\2  ))\3\2*/\2\u00e3\2\25\3\2\2\2\4n\3\2\2\2\6\177\3\2\2"+
+		"\2\b\u0081\3\2\2\2\n\u0083\3\2\2\2\f\u0085\3\2\2\2\16\u008e\3\2\2\2\20"+
+		"\u00b4\3\2\2\2\22\24\5\4\3\2\23\22\3\2\2\2\24\27\3\2\2\2\25\23\3\2\2\2"+
+		"\25\26\3\2\2\2\26\30\3\2\2\2\27\25\3\2\2\2\30\31\7\2\2\3\31\3\3\2\2\2"+
+		"\32\33\7\3\2\2\33\34\5\n\6\2\34\35\79\2\2\35\36\7\4\2\2\36\37\5\20\t\2"+
+		"\37 \7\5\2\2 o\3\2\2\2!\"\79\2\2\"#\7\4\2\2#$\5\20\t\2$%\7\5\2\2%o\3\2"+
+		"\2\2&\'\7\6\2\2\'(\5\20\t\2(+\5\f\7\2)*\7\7\2\2*,\5\f\7\2+)\3\2\2\2+,"+
+		"\3\2\2\2,o\3\2\2\2-.\7\b\2\2./\5\20\t\2/\60\5\f\7\2\60o\3\2\2\2\61\62"+
+		"\7\t\2\2\62\63\79\2\2\63\64\7\n\2\2\64\65\5\20\t\2\65\66\7\13\2\2\669"+
+		"\5\20\t\2\678\7\f\2\28:\5\20\t\29\67\3\2\2\29:\3\2\2\2:;\3\2\2\2;<\5\f"+
+		"\7\2<o\3\2\2\2=>\7\r\2\2>?\79\2\2?@\7\16\2\2@A\79\2\2AB\7\17\2\2Bo\5\16"+
+		"\b\2CD\7\20\2\2DE\7\16\2\2EF\5\20\t\2FJ\7\17\2\2GI\5\6\4\2HG\3\2\2\2I"+
+		"L\3\2\2\2JH\3\2\2\2JK\3\2\2\2KM\3\2\2\2LJ\3\2\2\2MN\7\5\2\2No\3\2\2\2"+
+		"OP\7\21\2\2PV\79\2\2QR\7\n\2\2RS\5\20\t\2ST\7\13\2\2TU\5\20\t\2UW\3\2"+
+		"\2\2VQ\3\2\2\2VW\3\2\2\2WX\3\2\2\2XY\7\22\2\2YZ\7\16\2\2Z[\5\20\t\2[\\"+
+		"\7\17\2\2\\]\7\5\2\2]o\3\2\2\2^_\7\23\2\2_`\5\b\5\2`a\7\5\2\2ao\3\2\2"+
+		"\2bc\7\24\2\2cd\7\16\2\2de\5\20\t\2ef\7\17\2\2fg\7\5\2\2go\3\2\2\2hi\7"+
+		"\25\2\2ij\7\16\2\2jk\5\20\t\2kl\7\17\2\2lm\7\5\2\2mo\3\2\2\2n\32\3\2\2"+
+		"\2n!\3\2\2\2n&\3\2\2\2n-\3\2\2\2n\61\3\2\2\2n=\3\2\2\2nC\3\2\2\2nO\3\2"+
+		"\2\2n^\3\2\2\2nb\3\2\2\2nh\3\2\2\2o\5\3\2\2\2pq\7\26\2\2qr\7\16\2\2rs"+
+		"\5\20\t\2st\7\17\2\2t\u0080\3\2\2\2uv\7\27\2\2vw\7\16\2\2wx\5\20\t\2x"+
+		"y\7\17\2\2y\u0080\3\2\2\2z{\7\30\2\2{|\7\16\2\2|}\5\20\t\2}~\7\17\2\2"+
+		"~\u0080\3\2\2\2\177p\3\2\2\2\177u\3\2\2\2\177z\3\2\2\2\u0080\7\3\2\2\2"+
+		"\u0081\u0082\t\2\2\2\u0082\t\3\2\2\2\u0083\u0084\t\3\2\2\u0084\13\3\2"+
+		"\2\2\u0085\u0089\7\36\2\2\u0086\u0088\5\4\3\2\u0087\u0086\3\2\2\2\u0088"+
+		"\u008b\3\2\2\2\u0089\u0087\3\2\2\2\u0089\u008a\3\2\2\2\u008a\u008c\3\2"+
+		"\2\2\u008b\u0089\3\2\2\2\u008c\u008d\7\37\2\2\u008d\r\3\2\2\2\u008e\u008f"+
+		"\7\36\2\2\u008f\u0090\79\2\2\u0090\u0091\7\4\2\2\u0091\u0092\5\20\t\2"+
+		"\u0092\u0093\7\5\2\2\u0093\u0094\79\2\2\u0094\u0095\7\4\2\2\u0095\u0096"+
+		"\5\20\t\2\u0096\u0097\7\5\2\2\u0097\u0098\7\37\2\2\u0098\17\3\2\2\2\u0099"+
+		"\u009a\b\t\1\2\u009a\u009b\7\16\2\2\u009b\u009c\5\20\t\2\u009c\u009d\7"+
+		"\17\2\2\u009d\u00b5\3\2\2\2\u009e\u009f\7 \2\2\u009f\u00b5\5\20\t\21\u00a0"+
+		"\u00a1\t\4\2\2\u00a1\u00a2\7\16\2\2\u00a2\u00a3\5\20\t\2\u00a3\u00a4\7"+
+		"\17\2\2\u00a4\u00b5\3\2\2\2\u00a5\u00a6\7%\2\2\u00a6\u00a7\7\16\2\2\u00a7"+
+		"\u00a8\5\20\t\2\u00a8\u00a9\7&\2\2\u00a9\u00aa\5\20\t\2\u00aa\u00ab\7"+
+		"\17\2\2\u00ab\u00b5\3\2\2\2\u00ac\u00ad\7\60\2\2\u00ad\u00b5\5\20\t\13"+
+		"\u00ae\u00b5\7\63\2\2\u00af\u00b5\7\66\2\2\u00b0\u00b5\7\67\2\2\u00b1"+
+		"\u00b5\78\2\2\u00b2\u00b5\t\2\2\2\u00b3\u00b5\79\2\2\u00b4\u0099\3\2\2"+
+		"\2\u00b4\u009e\3\2\2\2\u00b4\u00a0\3\2\2\2\u00b4\u00a5\3\2\2\2\u00b4\u00ac"+
+		"\3\2\2\2\u00b4\u00ae\3\2\2\2\u00b4\u00af\3\2\2\2\u00b4\u00b0\3\2\2\2\u00b4"+
+		"\u00b1\3\2\2\2\u00b4\u00b2\3\2\2\2\u00b4\u00b3\3\2\2\2\u00b5\u00c7\3\2"+
+		"\2\2\u00b6\u00b7\f\16\2\2\u00b7\u00b8\t\5\2\2\u00b8\u00c6\5\20\t\17\u00b9"+
+		"\u00ba\f\r\2\2\u00ba\u00bb\t\6\2\2\u00bb\u00c6\5\20\t\16\u00bc\u00bd\f"+
+		"\f\2\2\u00bd\u00be\t\7\2\2\u00be\u00c6\5\20\t\r\u00bf\u00c0\f\n\2\2\u00c0"+
+		"\u00c1\7\61\2\2\u00c1\u00c6\5\20\t\13\u00c2\u00c3\f\t\2\2\u00c3\u00c4"+
+		"\7\62\2\2\u00c4\u00c6\5\20\t\n\u00c5\u00b6\3\2\2\2\u00c5\u00b9\3\2\2\2"+
+		"\u00c5\u00bc\3\2\2\2\u00c5\u00bf\3\2\2\2\u00c5\u00c2\3\2\2\2\u00c6\u00c9"+
+		"\3\2\2\2\u00c7\u00c5\3\2\2\2\u00c7\u00c8\3\2\2\2\u00c8\21\3\2\2\2\u00c9"+
+		"\u00c7\3\2\2\2\r\25+9JVn\177\u0089\u00b4\u00c5\u00c7";
 	public static final ATN _ATN =
 		new ATNDeserializer().deserialize(_serializedATN.toCharArray());
 	static {

@@ -34,9 +34,6 @@ type NimaVisitor interface {
 	// Visit a parse tree produced by NimaParser#Converge.
 	VisitConverge(ctx *ConvergeContext) interface{}
 
-	// Visit a parse tree produced by NimaParser#Color.
-	VisitColor(ctx *ColorContext) interface{}
-
 	// Visit a parse tree produced by NimaParser#Bounce.
 	VisitBounce(ctx *BounceContext) interface{}
 
@@ -48,9 +45,6 @@ type NimaVisitor interface {
 
 	// Visit a parse tree produced by NimaParser#spawnOption.
 	VisitSpawnOption(ctx *SpawnOptionContext) interface{}
-
-	// Visit a parse tree produced by NimaParser#cor.
-	VisitCor(ctx *CorContext) interface{}
 
 	// Visit a parse tree produced by NimaParser#boolLit.
 	VisitBoolLit(ctx *BoolLitContext) interface{}

@@ -34,9 +34,6 @@ type NimaListener interface {
 	// EnterConverge is called when entering the Converge production.
 	EnterConverge(c *ConvergeContext)
 
-	// EnterColor is called when entering the Color production.
-	EnterColor(c *ColorContext)
-
 	// EnterBounce is called when entering the Bounce production.
 	EnterBounce(c *BounceContext)
 
@@ -48,9 +45,6 @@ type NimaListener interface {
 
 	// EnterSpawnOption is called when entering the spawnOption production.
 	EnterSpawnOption(c *SpawnOptionContext)
-
-	// EnterCor is called when entering the cor production.
-	EnterCor(c *CorContext)
 
 	// EnterBoolLit is called when entering the boolLit production.
 	EnterBoolLit(c *BoolLitContext)
@@ -139,9 +133,6 @@ type NimaListener interface {
 	// ExitConverge is called when exiting the Converge production.
 	ExitConverge(c *ConvergeContext)
 
-	// ExitColor is called when exiting the Color production.
-	ExitColor(c *ColorContext)
-
 	// ExitBounce is called when exiting the Bounce production.
 	ExitBounce(c *BounceContext)
 
@@ -153,9 +144,6 @@ type NimaListener interface {
 
 	// ExitSpawnOption is called when exiting the spawnOption production.
 	ExitSpawnOption(c *SpawnOptionContext)
-
-	// ExitCor is called when exiting the cor production.
-	ExitCor(c *CorContext)
 
 	// ExitBoolLit is called when exiting the boolLit production.
 	ExitBoolLit(c *BoolLitContext)

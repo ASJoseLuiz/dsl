@@ -74,12 +74,6 @@ func (s *BaseNimaListener) EnterConverge(ctx *ConvergeContext) {}
 // ExitConverge is called when production Converge is exited.
 func (s *BaseNimaListener) ExitConverge(ctx *ConvergeContext) {}
 
-// EnterColor is called when production Color is entered.
-func (s *BaseNimaListener) EnterColor(ctx *ColorContext) {}
-
-// ExitColor is called when production Color is exited.
-func (s *BaseNimaListener) ExitColor(ctx *ColorContext) {}
-
 // EnterBounce is called when production Bounce is entered.
 func (s *BaseNimaListener) EnterBounce(ctx *BounceContext) {}
 
@@ -103,12 +97,6 @@ func (s *BaseNimaListener) EnterSpawnOption(ctx *SpawnOptionContext) {}
 
 // ExitSpawnOption is called when production spawnOption is exited.
 func (s *BaseNimaListener) ExitSpawnOption(ctx *SpawnOptionContext) {}
-
-// EnterCor is called when production cor is entered.
-func (s *BaseNimaListener) EnterCor(ctx *CorContext) {}
-
-// ExitCor is called when production cor is exited.
-func (s *BaseNimaListener) ExitCor(ctx *CorContext) {}
 
 // EnterBoolLit is called when production boolLit is entered.
 func (s *BaseNimaListener) EnterBoolLit(ctx *BoolLitContext) {}

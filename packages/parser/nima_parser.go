@@ -34,10 +34,8 @@ func nimaParserInit() {
 	staticData.LiteralNames = []string{
 		"", "'let'", "'='", "';'", "'if'", "'else'", "'while'", "'for'", "'from'",
 		"'to'", "'step'", "'shape'", "'('", "')'", "'spawn'", "'converge'",
-		"'strength'", "'color'", "'bounce'", "'maxVelocity'", "'wait'", "'radius'",
-		"'velocity'", "'acceleration'", "'red'", "'blue'", "'purple'", "'white'",
-		"'green'", "'yellow'", "'orange'", "'black'", "'cyan'", "'magenta'",
-		"'pink'", "'gray'", "'true'", "'false'", "'int'", "'float'", "'string'",
+		"'strength'", "'bounce'", "'maxVelocity'", "'wait'", "'radius'", "'velocity'",
+		"'acceleration'", "'true'", "'false'", "'int'", "'float'", "'string'",
 		"'{'", "'}'", "'-'", "'sin'", "'cos'", "'sqrt'", "'abs'", "'pow'", "','",
 		"'*'", "'/'", "'+'", "'<'", "'>'", "'=='", "'!='", "'>='", "'<='", "'not'",
 		"'and'", "'or'", "'pi'",
@@ -45,108 +43,103 @@ func nimaParserInit() {
 	staticData.SymbolicNames = []string{
 		"", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "",
 		"", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "",
-		"", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "",
-		"", "", "", "", "", "", "", "", "", "", "", "", "WS", "COMMENT", "INT",
-		"FLOAT", "STRING", "ID",
+		"", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "WS",
+		"COMMENT", "INT", "FLOAT", "STRING", "ID",
 	}
 	staticData.RuleNames = []string{
-		"programa", "instrucao", "spawnOption", "cor", "boolLit", "tipo", "block",
+		"programa", "instrucao", "spawnOption", "boolLit", "tipo", "block",
 		"shapeBody", "expr",
 	}
 	staticData.PredictionContextCache = antlr.NewPredictionContextCache()
 	staticData.serializedATN = []int32{
-		4, 1, 68, 209, 2, 0, 7, 0, 2, 1, 7, 1, 2, 2, 7, 2, 2, 3, 7, 3, 2, 4, 7,
-		4, 2, 5, 7, 5, 2, 6, 7, 6, 2, 7, 7, 7, 2, 8, 7, 8, 1, 0, 5, 0, 20, 8, 0,
-		10, 0, 12, 0, 23, 9, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-		1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1,
-		44, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-		1, 1, 1, 3, 1, 58, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-		1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 5, 1, 73, 8, 1, 10, 1, 12, 1, 76, 9, 1, 1,
-		1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 87, 8, 1, 1, 1,
+		4, 1, 55, 201, 2, 0, 7, 0, 2, 1, 7, 1, 2, 2, 7, 2, 2, 3, 7, 3, 2, 4, 7,
+		4, 2, 5, 7, 5, 2, 6, 7, 6, 2, 7, 7, 7, 1, 0, 5, 0, 18, 8, 0, 10, 0, 12,
+		0, 21, 9, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+		1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 42, 8, 1, 1,
+		1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3,
+		1, 56, 8, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
+		1, 1, 1, 1, 1, 1, 5, 1, 71, 8, 1, 10, 1, 12, 1, 74, 9, 1, 1, 1, 1, 1, 1,
+		1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 85, 8, 1, 1, 1, 1, 1, 1, 1,
 		1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-		1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
-		1, 1, 3, 1, 115, 8, 1, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2,
-		1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 3, 2, 132, 8, 2, 1, 3, 1, 3,
-		1, 4, 1, 4, 1, 5, 1, 5, 1, 6, 1, 6, 5, 6, 142, 8, 6, 10, 6, 12, 6, 145,
-		9, 6, 1, 6, 1, 6, 1, 7, 1, 7, 1, 7, 1, 7, 1, 7, 1, 7, 1, 7, 1, 7, 1, 7,
-		1, 7, 1, 7, 1, 8, 1, 8, 1, 8, 1, 8, 1, 8, 1, 8, 1, 8, 1, 8, 1, 8, 1, 8,
-		1, 8, 1, 8, 1, 8, 1, 8, 1, 8, 1, 8, 1, 8, 1, 8, 1, 8, 1, 8, 1, 8, 1, 8,
-		1, 8, 1, 8, 1, 8, 1, 8, 1, 8, 3, 8, 187, 8, 8, 1, 8, 1, 8, 1, 8, 1, 8,
-		1, 8, 1, 8, 1, 8, 1, 8, 1, 8, 1, 8, 1, 8, 1, 8, 1, 8, 1, 8, 1, 8, 5, 8,
-		204, 8, 8, 10, 8, 12, 8, 207, 9, 8, 1, 8, 0, 1, 16, 9, 0, 2, 4, 6, 8, 10,
-		12, 14, 16, 0, 7, 1, 0, 24, 35, 1, 0, 36, 37, 1, 0, 38, 40, 1, 0, 44, 47,
-		1, 0, 50, 51, 2, 0, 43, 43, 52, 52, 1, 0, 53, 58, 233, 0, 21, 1, 0, 0,
-		0, 2, 114, 1, 0, 0, 0, 4, 131, 1, 0, 0, 0, 6, 133, 1, 0, 0, 0, 8, 135,
-		1, 0, 0, 0, 10, 137, 1, 0, 0, 0, 12, 139, 1, 0, 0, 0, 14, 148, 1, 0, 0,
-		0, 16, 186, 1, 0, 0, 0, 18, 20, 3, 2, 1, 0, 19, 18, 1, 0, 0, 0, 20, 23,
-		1, 0, 0, 0, 21, 19, 1, 0, 0, 0, 21, 22, 1, 0, 0, 0, 22, 24, 1, 0, 0, 0,
-		23, 21, 1, 0, 0, 0, 24, 25, 5, 0, 0, 1, 25, 1, 1, 0, 0, 0, 26, 27, 5, 1,
-		0, 0, 27, 28, 3, 10, 5, 0, 28, 29, 5, 68, 0, 0, 29, 30, 5, 2, 0, 0, 30,
-		31, 3, 16, 8, 0, 31, 32, 5, 3, 0, 0, 32, 115, 1, 0, 0, 0, 33, 34, 5, 68,
-		0, 0, 34, 35, 5, 2, 0, 0, 35, 36, 3, 16, 8, 0, 36, 37, 5, 3, 0, 0, 37,
-		115, 1, 0, 0, 0, 38, 39, 5, 4, 0, 0, 39, 40, 3, 16, 8, 0, 40, 43, 3, 12,
-		6, 0, 41, 42, 5, 5, 0, 0, 42, 44, 3, 12, 6, 0, 43, 41, 1, 0, 0, 0, 43,
-		44, 1, 0, 0, 0, 44, 115, 1, 0, 0, 0, 45, 46, 5, 6, 0, 0, 46, 47, 3, 16,
-		8, 0, 47, 48, 3, 12, 6, 0, 48, 115, 1, 0, 0, 0, 49, 50, 5, 7, 0, 0, 50,
-		51, 5, 68, 0, 0, 51, 52, 5, 8, 0, 0, 52, 53, 3, 16, 8, 0, 53, 54, 5, 9,
-		0, 0, 54, 57, 3, 16, 8, 0, 55, 56, 5, 10, 0, 0, 56, 58, 3, 16, 8, 0, 57,
-		55, 1, 0, 0, 0, 57, 58, 1, 0, 0, 0, 58, 59, 1, 0, 0, 0, 59, 60, 3, 12,
-		6, 0, 60, 115, 1, 0, 0, 0, 61, 62, 5, 11, 0, 0, 62, 63, 5, 68, 0, 0, 63,
-		64, 5, 12, 0, 0, 64, 65, 5, 68, 0, 0, 65, 66, 5, 13, 0, 0, 66, 115, 3,
-		14, 7, 0, 67, 68, 5, 14, 0, 0, 68, 69, 5, 12, 0, 0, 69, 70, 3, 16, 8, 0,
-		70, 74, 5, 13, 0, 0, 71, 73, 3, 4, 2, 0, 72, 71, 1, 0, 0, 0, 73, 76, 1,
-		0, 0, 0, 74, 72, 1, 0, 0, 0, 74, 75, 1, 0, 0, 0, 75, 77, 1, 0, 0, 0, 76,
-		74, 1, 0, 0, 0, 77, 78, 5, 3, 0, 0, 78, 115, 1, 0, 0, 0, 79, 80, 5, 15,
-		0, 0, 80, 86, 5, 68, 0, 0, 81, 82, 5, 8, 0, 0, 82, 83, 3, 16, 8, 0, 83,
-		84, 5, 9, 0, 0, 84, 85, 3, 16, 8, 0, 85, 87, 1, 0, 0, 0, 86, 81, 1, 0,
-		0, 0, 86, 87, 1, 0, 0, 0, 87, 88, 1, 0, 0, 0, 88, 89, 5, 16, 0, 0, 89,
-		90, 5, 12, 0, 0, 90, 91, 3, 16, 8, 0, 91, 92, 5, 13, 0, 0, 92, 93, 5, 3,
-		0, 0, 93, 115, 1, 0, 0, 0, 94, 95, 5, 17, 0, 0, 95, 96, 3, 6, 3, 0, 96,
-		97, 5, 3, 0, 0, 97, 115, 1, 0, 0, 0, 98, 99, 5, 18, 0, 0, 99, 100, 3, 8,
-		4, 0, 100, 101, 5, 3, 0, 0, 101, 115, 1, 0, 0, 0, 102, 103, 5, 19, 0, 0,
-		103, 104, 5, 12, 0, 0, 104, 105, 3, 16, 8, 0, 105, 106, 5, 13, 0, 0, 106,
-		107, 5, 3, 0, 0, 107, 115, 1, 0, 0, 0, 108, 109, 5, 20, 0, 0, 109, 110,
-		5, 12, 0, 0, 110, 111, 3, 16, 8, 0, 111, 112, 5, 13, 0, 0, 112, 113, 5,
-		3, 0, 0, 113, 115, 1, 0, 0, 0, 114, 26, 1, 0, 0, 0, 114, 33, 1, 0, 0, 0,
-		114, 38, 1, 0, 0, 0, 114, 45, 1, 0, 0, 0, 114, 49, 1, 0, 0, 0, 114, 61,
-		1, 0, 0, 0, 114, 67, 1, 0, 0, 0, 114, 79, 1, 0, 0, 0, 114, 94, 1, 0, 0,
-		0, 114, 98, 1, 0, 0, 0, 114, 102, 1, 0, 0, 0, 114, 108, 1, 0, 0, 0, 115,
-		3, 1, 0, 0, 0, 116, 117, 5, 21, 0, 0, 117, 118, 5, 12, 0, 0, 118, 119,
-		3, 16, 8, 0, 119, 120, 5, 13, 0, 0, 120, 132, 1, 0, 0, 0, 121, 122, 5,
-		22, 0, 0, 122, 123, 5, 12, 0, 0, 123, 124, 3, 16, 8, 0, 124, 125, 5, 13,
-		0, 0, 125, 132, 1, 0, 0, 0, 126, 127, 5, 23, 0, 0, 127, 128, 5, 12, 0,
-		0, 128, 129, 3, 16, 8, 0, 129, 130, 5, 13, 0, 0, 130, 132, 1, 0, 0, 0,
-		131, 116, 1, 0, 0, 0, 131, 121, 1, 0, 0, 0, 131, 126, 1, 0, 0, 0, 132,
-		5, 1, 0, 0, 0, 133, 134, 7, 0, 0, 0, 134, 7, 1, 0, 0, 0, 135, 136, 7, 1,
-		0, 0, 136, 9, 1, 0, 0, 0, 137, 138, 7, 2, 0, 0, 138, 11, 1, 0, 0, 0, 139,
-		143, 5, 41, 0, 0, 140, 142, 3, 2, 1, 0, 141, 140, 1, 0, 0, 0, 142, 145,
-		1, 0, 0, 0, 143, 141, 1, 0, 0, 0, 143, 144, 1, 0, 0, 0, 144, 146, 1, 0,
-		0, 0, 145, 143, 1, 0, 0, 0, 146, 147, 5, 42, 0, 0, 147, 13, 1, 0, 0, 0,
-		148, 149, 5, 41, 0, 0, 149, 150, 5, 68, 0, 0, 150, 151, 5, 2, 0, 0, 151,
-		152, 3, 16, 8, 0, 152, 153, 5, 3, 0, 0, 153, 154, 5, 68, 0, 0, 154, 155,
-		5, 2, 0, 0, 155, 156, 3, 16, 8, 0, 156, 157, 5, 3, 0, 0, 157, 158, 5, 42,
-		0, 0, 158, 15, 1, 0, 0, 0, 159, 160, 6, 8, -1, 0, 160, 161, 5, 12, 0, 0,
-		161, 162, 3, 16, 8, 0, 162, 163, 5, 13, 0, 0, 163, 187, 1, 0, 0, 0, 164,
-		165, 5, 43, 0, 0, 165, 187, 3, 16, 8, 15, 166, 167, 7, 3, 0, 0, 167, 168,
-		5, 12, 0, 0, 168, 169, 3, 16, 8, 0, 169, 170, 5, 13, 0, 0, 170, 187, 1,
-		0, 0, 0, 171, 172, 5, 48, 0, 0, 172, 173, 5, 12, 0, 0, 173, 174, 3, 16,
-		8, 0, 174, 175, 5, 49, 0, 0, 175, 176, 3, 16, 8, 0, 176, 177, 5, 13, 0,
-		0, 177, 187, 1, 0, 0, 0, 178, 179, 5, 59, 0, 0, 179, 187, 3, 16, 8, 9,
-		180, 187, 5, 62, 0, 0, 181, 187, 5, 65, 0, 0, 182, 187, 5, 66, 0, 0, 183,
-		187, 5, 67, 0, 0, 184, 187, 7, 1, 0, 0, 185, 187, 5, 68, 0, 0, 186, 159,
-		1, 0, 0, 0, 186, 164, 1, 0, 0, 0, 186, 166, 1, 0, 0, 0, 186, 171, 1, 0,
-		0, 0, 186, 178, 1, 0, 0, 0, 186, 180, 1, 0, 0, 0, 186, 181, 1, 0, 0, 0,
-		186, 182, 1, 0, 0, 0, 186, 183, 1, 0, 0, 0, 186, 184, 1, 0, 0, 0, 186,
-		185, 1, 0, 0, 0, 187, 205, 1, 0, 0, 0, 188, 189, 10, 12, 0, 0, 189, 190,
-		7, 4, 0, 0, 190, 204, 3, 16, 8, 13, 191, 192, 10, 11, 0, 0, 192, 193, 7,
-		5, 0, 0, 193, 204, 3, 16, 8, 12, 194, 195, 10, 10, 0, 0, 195, 196, 7, 6,
-		0, 0, 196, 204, 3, 16, 8, 11, 197, 198, 10, 8, 0, 0, 198, 199, 5, 60, 0,
-		0, 199, 204, 3, 16, 8, 9, 200, 201, 10, 7, 0, 0, 201, 202, 5, 61, 0, 0,
-		202, 204, 3, 16, 8, 8, 203, 188, 1, 0, 0, 0, 203, 191, 1, 0, 0, 0, 203,
-		194, 1, 0, 0, 0, 203, 197, 1, 0, 0, 0, 203, 200, 1, 0, 0, 0, 204, 207,
-		1, 0, 0, 0, 205, 203, 1, 0, 0, 0, 205, 206, 1, 0, 0, 0, 206, 17, 1, 0,
-		0, 0, 207, 205, 1, 0, 0, 0, 11, 21, 43, 57, 74, 86, 114, 131, 143, 186,
-		203, 205,
+		1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 1, 109, 8, 1, 1, 2, 1, 2,
+		1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2,
+		1, 2, 3, 2, 126, 8, 2, 1, 3, 1, 3, 1, 4, 1, 4, 1, 5, 1, 5, 5, 5, 134, 8,
+		5, 10, 5, 12, 5, 137, 9, 5, 1, 5, 1, 5, 1, 6, 1, 6, 1, 6, 1, 6, 1, 6, 1,
+		6, 1, 6, 1, 6, 1, 6, 1, 6, 1, 6, 1, 7, 1, 7, 1, 7, 1, 7, 1, 7, 1, 7, 1,
+		7, 1, 7, 1, 7, 1, 7, 1, 7, 1, 7, 1, 7, 1, 7, 1, 7, 1, 7, 1, 7, 1, 7, 1,
+		7, 1, 7, 1, 7, 1, 7, 1, 7, 1, 7, 1, 7, 1, 7, 1, 7, 3, 7, 179, 8, 7, 1,
+		7, 1, 7, 1, 7, 1, 7, 1, 7, 1, 7, 1, 7, 1, 7, 1, 7, 1, 7, 1, 7, 1, 7, 1,
+		7, 1, 7, 1, 7, 5, 7, 196, 8, 7, 10, 7, 12, 7, 199, 9, 7, 1, 7, 0, 1, 14,
+		8, 0, 2, 4, 6, 8, 10, 12, 14, 0, 6, 1, 0, 23, 24, 1, 0, 25, 27, 1, 0, 31,
+		34, 1, 0, 37, 38, 2, 0, 30, 30, 39, 39, 1, 0, 40, 45, 225, 0, 19, 1, 0,
+		0, 0, 2, 108, 1, 0, 0, 0, 4, 125, 1, 0, 0, 0, 6, 127, 1, 0, 0, 0, 8, 129,
+		1, 0, 0, 0, 10, 131, 1, 0, 0, 0, 12, 140, 1, 0, 0, 0, 14, 178, 1, 0, 0,
+		0, 16, 18, 3, 2, 1, 0, 17, 16, 1, 0, 0, 0, 18, 21, 1, 0, 0, 0, 19, 17,
+		1, 0, 0, 0, 19, 20, 1, 0, 0, 0, 20, 22, 1, 0, 0, 0, 21, 19, 1, 0, 0, 0,
+		22, 23, 5, 0, 0, 1, 23, 1, 1, 0, 0, 0, 24, 25, 5, 1, 0, 0, 25, 26, 3, 8,
+		4, 0, 26, 27, 5, 55, 0, 0, 27, 28, 5, 2, 0, 0, 28, 29, 3, 14, 7, 0, 29,
+		30, 5, 3, 0, 0, 30, 109, 1, 0, 0, 0, 31, 32, 5, 55, 0, 0, 32, 33, 5, 2,
+		0, 0, 33, 34, 3, 14, 7, 0, 34, 35, 5, 3, 0, 0, 35, 109, 1, 0, 0, 0, 36,
+		37, 5, 4, 0, 0, 37, 38, 3, 14, 7, 0, 38, 41, 3, 10, 5, 0, 39, 40, 5, 5,
+		0, 0, 40, 42, 3, 10, 5, 0, 41, 39, 1, 0, 0, 0, 41, 42, 1, 0, 0, 0, 42,
+		109, 1, 0, 0, 0, 43, 44, 5, 6, 0, 0, 44, 45, 3, 14, 7, 0, 45, 46, 3, 10,
+		5, 0, 46, 109, 1, 0, 0, 0, 47, 48, 5, 7, 0, 0, 48, 49, 5, 55, 0, 0, 49,
+		50, 5, 8, 0, 0, 50, 51, 3, 14, 7, 0, 51, 52, 5, 9, 0, 0, 52, 55, 3, 14,
+		7, 0, 53, 54, 5, 10, 0, 0, 54, 56, 3, 14, 7, 0, 55, 53, 1, 0, 0, 0, 55,
+		56, 1, 0, 0, 0, 56, 57, 1, 0, 0, 0, 57, 58, 3, 10, 5, 0, 58, 109, 1, 0,
+		0, 0, 59, 60, 5, 11, 0, 0, 60, 61, 5, 55, 0, 0, 61, 62, 5, 12, 0, 0, 62,
+		63, 5, 55, 0, 0, 63, 64, 5, 13, 0, 0, 64, 109, 3, 12, 6, 0, 65, 66, 5,
+		14, 0, 0, 66, 67, 5, 12, 0, 0, 67, 68, 3, 14, 7, 0, 68, 72, 5, 13, 0, 0,
+		69, 71, 3, 4, 2, 0, 70, 69, 1, 0, 0, 0, 71, 74, 1, 0, 0, 0, 72, 70, 1,
+		0, 0, 0, 72, 73, 1, 0, 0, 0, 73, 75, 1, 0, 0, 0, 74, 72, 1, 0, 0, 0, 75,
+		76, 5, 3, 0, 0, 76, 109, 1, 0, 0, 0, 77, 78, 5, 15, 0, 0, 78, 84, 5, 55,
+		0, 0, 79, 80, 5, 8, 0, 0, 80, 81, 3, 14, 7, 0, 81, 82, 5, 9, 0, 0, 82,
+		83, 3, 14, 7, 0, 83, 85, 1, 0, 0, 0, 84, 79, 1, 0, 0, 0, 84, 85, 1, 0,
+		0, 0, 85, 86, 1, 0, 0, 0, 86, 87, 5, 16, 0, 0, 87, 88, 5, 12, 0, 0, 88,
+		89, 3, 14, 7, 0, 89, 90, 5, 13, 0, 0, 90, 91, 5, 3, 0, 0, 91, 109, 1, 0,
+		0, 0, 92, 93, 5, 17, 0, 0, 93, 94, 3, 6, 3, 0, 94, 95, 5, 3, 0, 0, 95,
+		109, 1, 0, 0, 0, 96, 97, 5, 18, 0, 0, 97, 98, 5, 12, 0, 0, 98, 99, 3, 14,
+		7, 0, 99, 100, 5, 13, 0, 0, 100, 101, 5, 3, 0, 0, 101, 109, 1, 0, 0, 0,
+		102, 103, 5, 19, 0, 0, 103, 104, 5, 12, 0, 0, 104, 105, 3, 14, 7, 0, 105,
+		106, 5, 13, 0, 0, 106, 107, 5, 3, 0, 0, 107, 109, 1, 0, 0, 0, 108, 24,
+		1, 0, 0, 0, 108, 31, 1, 0, 0, 0, 108, 36, 1, 0, 0, 0, 108, 43, 1, 0, 0,
+		0, 108, 47, 1, 0, 0, 0, 108, 59, 1, 0, 0, 0, 108, 65, 1, 0, 0, 0, 108,
+		77, 1, 0, 0, 0, 108, 92, 1, 0, 0, 0, 108, 96, 1, 0, 0, 0, 108, 102, 1,
+		0, 0, 0, 109, 3, 1, 0, 0, 0, 110, 111, 5, 20, 0, 0, 111, 112, 5, 12, 0,
+		0, 112, 113, 3, 14, 7, 0, 113, 114, 5, 13, 0, 0, 114, 126, 1, 0, 0, 0,
+		115, 116, 5, 21, 0, 0, 116, 117, 5, 12, 0, 0, 117, 118, 3, 14, 7, 0, 118,
+		119, 5, 13, 0, 0, 119, 126, 1, 0, 0, 0, 120, 121, 5, 22, 0, 0, 121, 122,
+		5, 12, 0, 0, 122, 123, 3, 14, 7, 0, 123, 124, 5, 13, 0, 0, 124, 126, 1,
+		0, 0, 0, 125, 110, 1, 0, 0, 0, 125, 115, 1, 0, 0, 0, 125, 120, 1, 0, 0,
+		0, 126, 5, 1, 0, 0, 0, 127, 128, 7, 0, 0, 0, 128, 7, 1, 0, 0, 0, 129, 130,
+		7, 1, 0, 0, 130, 9, 1, 0, 0, 0, 131, 135, 5, 28, 0, 0, 132, 134, 3, 2,
+		1, 0, 133, 132, 1, 0, 0, 0, 134, 137, 1, 0, 0, 0, 135, 133, 1, 0, 0, 0,
+		135, 136, 1, 0, 0, 0, 136, 138, 1, 0, 0, 0, 137, 135, 1, 0, 0, 0, 138,
+		139, 5, 29, 0, 0, 139, 11, 1, 0, 0, 0, 140, 141, 5, 28, 0, 0, 141, 142,
+		5, 55, 0, 0, 142, 143, 5, 2, 0, 0, 143, 144, 3, 14, 7, 0, 144, 145, 5,
+		3, 0, 0, 145, 146, 5, 55, 0, 0, 146, 147, 5, 2, 0, 0, 147, 148, 3, 14,
+		7, 0, 148, 149, 5, 3, 0, 0, 149, 150, 5, 29, 0, 0, 150, 13, 1, 0, 0, 0,
+		151, 152, 6, 7, -1, 0, 152, 153, 5, 12, 0, 0, 153, 154, 3, 14, 7, 0, 154,
+		155, 5, 13, 0, 0, 155, 179, 1, 0, 0, 0, 156, 157, 5, 30, 0, 0, 157, 179,
+		3, 14, 7, 15, 158, 159, 7, 2, 0, 0, 159, 160, 5, 12, 0, 0, 160, 161, 3,
+		14, 7, 0, 161, 162, 5, 13, 0, 0, 162, 179, 1, 0, 0, 0, 163, 164, 5, 35,
+		0, 0, 164, 165, 5, 12, 0, 0, 165, 166, 3, 14, 7, 0, 166, 167, 5, 36, 0,
+		0, 167, 168, 3, 14, 7, 0, 168, 169, 5, 13, 0, 0, 169, 179, 1, 0, 0, 0,
+		170, 171, 5, 46, 0, 0, 171, 179, 3, 14, 7, 9, 172, 179, 5, 49, 0, 0, 173,
+		179, 5, 52, 0, 0, 174, 179, 5, 53, 0, 0, 175, 179, 5, 54, 0, 0, 176, 179,
+		7, 0, 0, 0, 177, 179, 5, 55, 0, 0, 178, 151, 1, 0, 0, 0, 178, 156, 1, 0,
+		0, 0, 178, 158, 1, 0, 0, 0, 178, 163, 1, 0, 0, 0, 178, 170, 1, 0, 0, 0,
+		178, 172, 1, 0, 0, 0, 178, 173, 1, 0, 0, 0, 178, 174, 1, 0, 0, 0, 178,
+		175, 1, 0, 0, 0, 178, 176, 1, 0, 0, 0, 178, 177, 1, 0, 0, 0, 179, 197,
+		1, 0, 0, 0, 180, 181, 10, 12, 0, 0, 181, 182, 7, 3, 0, 0, 182, 196, 3,
+		14, 7, 13, 183, 184, 10, 11, 0, 0, 184, 185, 7, 4, 0, 0, 185, 196, 3, 14,
+		7, 12, 186, 187, 10, 10, 0, 0, 187, 188, 7, 5, 0, 0, 188, 196, 3, 14, 7,
+		11, 189, 190, 10, 8, 0, 0, 190, 191, 5, 47, 0, 0, 191, 196, 3, 14, 7, 9,
+		192, 193, 10, 7, 0, 0, 193, 194, 5, 48, 0, 0, 194, 196, 3, 14, 7, 8, 195,
+		180, 1, 0, 0, 0, 195, 183, 1, 0, 0, 0, 195, 186, 1, 0, 0, 0, 195, 189,
+		1, 0, 0, 0, 195, 192, 1, 0, 0, 0, 196, 199, 1, 0, 0, 0, 197, 195, 1, 0,
+		0, 0, 197, 198, 1, 0, 0, 0, 198, 15, 1, 0, 0, 0, 199, 197, 1, 0, 0, 0,
+		11, 19, 41, 55, 72, 84, 108, 125, 135, 178, 195, 197,
 	}
 	deserializer := antlr.NewATNDeserializer(nil)
 	staticData.atn = deserializer.Deserialize(staticData.serializedATN)
@@ -234,25 +227,12 @@ const (
 	NimaParserT__46   = 47
 	NimaParserT__47   = 48
 	NimaParserT__48   = 49
-	NimaParserT__49   = 50
-	NimaParserT__50   = 51
-	NimaParserT__51   = 52
-	NimaParserT__52   = 53
-	NimaParserT__53   = 54
-	NimaParserT__54   = 55
-	NimaParserT__55   = 56
-	NimaParserT__56   = 57
-	NimaParserT__57   = 58
-	NimaParserT__58   = 59
-	NimaParserT__59   = 60
-	NimaParserT__60   = 61
-	NimaParserT__61   = 62
-	NimaParserWS      = 63
-	NimaParserCOMMENT = 64
-	NimaParserINT     = 65
-	NimaParserFLOAT   = 66
-	NimaParserSTRING  = 67
-	NimaParserID      = 68
+	NimaParserWS      = 50
+	NimaParserCOMMENT = 51
+	NimaParserINT     = 52
+	NimaParserFLOAT   = 53
+	NimaParserSTRING  = 54
+	NimaParserID      = 55
 )
 
 // NimaParser rules.
@@ -260,12 +240,11 @@ const (
 	NimaParserRULE_programa    = 0
 	NimaParserRULE_instrucao   = 1
 	NimaParserRULE_spawnOption = 2
-	NimaParserRULE_cor         = 3
-	NimaParserRULE_boolLit     = 4
-	NimaParserRULE_tipo        = 5
-	NimaParserRULE_block       = 6
-	NimaParserRULE_shapeBody   = 7
-	NimaParserRULE_expr        = 8
+	NimaParserRULE_boolLit     = 3
+	NimaParserRULE_tipo        = 4
+	NimaParserRULE_block       = 5
+	NimaParserRULE_shapeBody   = 6
+	NimaParserRULE_expr        = 7
 )
 
 // IProgramaContext is an interface to support dynamic dispatch.
@@ -397,20 +376,20 @@ func (p *NimaParser) Programa() (localctx IProgramaContext) {
 	var _la int
 
 	p.EnterOuterAlt(localctx, 1)
-	p.SetState(21)
+	p.SetState(19)
 	p.GetErrorHandler().Sync(p)
 	if p.HasError() {
 		goto errorExit
 	}
 	_la = p.GetTokenStream().LA(1)
 
-	for ((int64(_la) & ^0x3f) == 0 && ((int64(1)<<_la)&2017490) != 0) || _la == NimaParserID {
+	for (int64(_la) & ^0x3f) == 0 && ((int64(1)<<_la)&36028797019932882) != 0 {
 		{
-			p.SetState(18)
+			p.SetState(16)
 			p.Instrucao()
 		}
 
-		p.SetState(23)
+		p.SetState(21)
 		p.GetErrorHandler().Sync(p)
 		if p.HasError() {
 			goto errorExit
@@ -418,7 +397,7 @@ func (p *NimaParser) Programa() (localctx IProgramaContext) {
 		_la = p.GetTokenStream().LA(1)
 	}
 	{
-		p.SetState(24)
+		p.SetState(22)
 		p.Match(NimaParserEOF)
 		if p.HasError() {
 			// Recognition error - abort rule
@@ -813,62 +792,6 @@ func (s *SeSenaoContext) Accept(visitor antlr.ParseTreeVisitor) interface{} {
 	switch t := visitor.(type) {
 	case NimaVisitor:
 		return t.VisitSeSenao(s)
-
-	default:
-		return t.VisitChildren(s)
-	}
-}
-
-type ColorContext struct {
-	InstrucaoContext
-}
-
-func NewColorContext(parser antlr.Parser, ctx antlr.ParserRuleContext) *ColorContext {
-	var p = new(ColorContext)
-
-	InitEmptyInstrucaoContext(&p.InstrucaoContext)
-	p.parser = parser
-	p.CopyAll(ctx.(*InstrucaoContext))
-
-	return p
-}
-
-func (s *ColorContext) GetRuleContext() antlr.RuleContext {
-	return s
-}
-
-func (s *ColorContext) Cor() ICorContext {
-	var t antlr.RuleContext
-	for _, ctx := range s.GetChildren() {
-		if _, ok := ctx.(ICorContext); ok {
-			t = ctx.(antlr.RuleContext)
-			break
-		}
-	}
-
-	if t == nil {
-		return nil
-	}
-
-	return t.(ICorContext)
-}
-
-func (s *ColorContext) EnterRule(listener antlr.ParseTreeListener) {
-	if listenerT, ok := listener.(NimaListener); ok {
-		listenerT.EnterColor(s)
-	}
-}
-
-func (s *ColorContext) ExitRule(listener antlr.ParseTreeListener) {
-	if listenerT, ok := listener.(NimaListener); ok {
-		listenerT.ExitColor(s)
-	}
-}
-
-func (s *ColorContext) Accept(visitor antlr.ParseTreeVisitor) interface{} {
-	switch t := visitor.(type) {
-	case NimaVisitor:
-		return t.VisitColor(s)
 
 	default:
 		return t.VisitChildren(s)
@@ -1374,7 +1297,7 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 	p.EnterRule(localctx, 2, NimaParserRULE_instrucao)
 	var _la int
 
-	p.SetState(114)
+	p.SetState(108)
 	p.GetErrorHandler().Sync(p)
 	if p.HasError() {
 		goto errorExit
@@ -1385,7 +1308,7 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 		localctx = NewDeclaracaoContext(p, localctx)
 		p.EnterOuterAlt(localctx, 1)
 		{
-			p.SetState(26)
+			p.SetState(24)
 			p.Match(NimaParserT__0)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -1393,11 +1316,11 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 			}
 		}
 		{
-			p.SetState(27)
+			p.SetState(25)
 			p.Tipo()
 		}
 		{
-			p.SetState(28)
+			p.SetState(26)
 			p.Match(NimaParserID)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -1405,7 +1328,7 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 			}
 		}
 		{
-			p.SetState(29)
+			p.SetState(27)
 			p.Match(NimaParserT__1)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -1413,11 +1336,11 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 			}
 		}
 		{
-			p.SetState(30)
+			p.SetState(28)
 			p.expr(0)
 		}
 		{
-			p.SetState(31)
+			p.SetState(29)
 			p.Match(NimaParserT__2)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -1429,7 +1352,7 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 		localctx = NewAtribuicaoContext(p, localctx)
 		p.EnterOuterAlt(localctx, 2)
 		{
-			p.SetState(33)
+			p.SetState(31)
 			p.Match(NimaParserID)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -1437,7 +1360,7 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 			}
 		}
 		{
-			p.SetState(34)
+			p.SetState(32)
 			p.Match(NimaParserT__1)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -1445,11 +1368,11 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 			}
 		}
 		{
-			p.SetState(35)
+			p.SetState(33)
 			p.expr(0)
 		}
 		{
-			p.SetState(36)
+			p.SetState(34)
 			p.Match(NimaParserT__2)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -1461,7 +1384,7 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 		localctx = NewSeSenaoContext(p, localctx)
 		p.EnterOuterAlt(localctx, 3)
 		{
-			p.SetState(38)
+			p.SetState(36)
 			p.Match(NimaParserT__3)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -1469,14 +1392,14 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 			}
 		}
 		{
-			p.SetState(39)
+			p.SetState(37)
 			p.expr(0)
 		}
 		{
-			p.SetState(40)
+			p.SetState(38)
 			p.Block()
 		}
-		p.SetState(43)
+		p.SetState(41)
 		p.GetErrorHandler().Sync(p)
 		if p.HasError() {
 			goto errorExit
@@ -1485,7 +1408,7 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 
 		if _la == NimaParserT__4 {
 			{
-				p.SetState(41)
+				p.SetState(39)
 				p.Match(NimaParserT__4)
 				if p.HasError() {
 					// Recognition error - abort rule
@@ -1493,7 +1416,7 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 				}
 			}
 			{
-				p.SetState(42)
+				p.SetState(40)
 				p.Block()
 			}
 
@@ -1503,7 +1426,7 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 		localctx = NewEnquantoContext(p, localctx)
 		p.EnterOuterAlt(localctx, 4)
 		{
-			p.SetState(45)
+			p.SetState(43)
 			p.Match(NimaParserT__5)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -1511,11 +1434,11 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 			}
 		}
 		{
-			p.SetState(46)
+			p.SetState(44)
 			p.expr(0)
 		}
 		{
-			p.SetState(47)
+			p.SetState(45)
 			p.Block()
 		}
 
@@ -1523,7 +1446,7 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 		localctx = NewParaIntervaloContext(p, localctx)
 		p.EnterOuterAlt(localctx, 5)
 		{
-			p.SetState(49)
+			p.SetState(47)
 			p.Match(NimaParserT__6)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -1531,7 +1454,7 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 			}
 		}
 		{
-			p.SetState(50)
+			p.SetState(48)
 			p.Match(NimaParserID)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -1539,8 +1462,20 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 			}
 		}
 		{
-			p.SetState(51)
+			p.SetState(49)
 			p.Match(NimaParserT__7)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
+		}
+		{
+			p.SetState(50)
+			p.expr(0)
+		}
+		{
+			p.SetState(51)
+			p.Match(NimaParserT__8)
 			if p.HasError() {
 				// Recognition error - abort rule
 				goto errorExit
@@ -1550,19 +1485,7 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 			p.SetState(52)
 			p.expr(0)
 		}
-		{
-			p.SetState(53)
-			p.Match(NimaParserT__8)
-			if p.HasError() {
-				// Recognition error - abort rule
-				goto errorExit
-			}
-		}
-		{
-			p.SetState(54)
-			p.expr(0)
-		}
-		p.SetState(57)
+		p.SetState(55)
 		p.GetErrorHandler().Sync(p)
 		if p.HasError() {
 			goto errorExit
@@ -1571,7 +1494,7 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 
 		if _la == NimaParserT__9 {
 			{
-				p.SetState(55)
+				p.SetState(53)
 				p.Match(NimaParserT__9)
 				if p.HasError() {
 					// Recognition error - abort rule
@@ -1579,13 +1502,13 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 				}
 			}
 			{
-				p.SetState(56)
+				p.SetState(54)
 				p.expr(0)
 			}
 
 		}
 		{
-			p.SetState(59)
+			p.SetState(57)
 			p.Block()
 		}
 
@@ -1593,8 +1516,24 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 		localctx = NewDeclaracaoShapeContext(p, localctx)
 		p.EnterOuterAlt(localctx, 6)
 		{
-			p.SetState(61)
+			p.SetState(59)
 			p.Match(NimaParserT__10)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
+		}
+		{
+			p.SetState(60)
+			p.Match(NimaParserID)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
+		}
+		{
+			p.SetState(61)
+			p.Match(NimaParserT__11)
 			if p.HasError() {
 				// Recognition error - abort rule
 				goto errorExit
@@ -1610,7 +1549,7 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 		}
 		{
 			p.SetState(63)
-			p.Match(NimaParserT__11)
+			p.Match(NimaParserT__12)
 			if p.HasError() {
 				// Recognition error - abort rule
 				goto errorExit
@@ -1618,22 +1557,6 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 		}
 		{
 			p.SetState(64)
-			p.Match(NimaParserID)
-			if p.HasError() {
-				// Recognition error - abort rule
-				goto errorExit
-			}
-		}
-		{
-			p.SetState(65)
-			p.Match(NimaParserT__12)
-			if p.HasError() {
-				// Recognition error - abort rule
-				goto errorExit
-			}
-		}
-		{
-			p.SetState(66)
 			p.ShapeBody()
 		}
 
@@ -1641,7 +1564,7 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 		localctx = NewSpawnContext(p, localctx)
 		p.EnterOuterAlt(localctx, 7)
 		{
-			p.SetState(67)
+			p.SetState(65)
 			p.Match(NimaParserT__13)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -1649,7 +1572,7 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 			}
 		}
 		{
-			p.SetState(68)
+			p.SetState(66)
 			p.Match(NimaParserT__11)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -1657,31 +1580,31 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 			}
 		}
 		{
-			p.SetState(69)
+			p.SetState(67)
 			p.expr(0)
 		}
 		{
-			p.SetState(70)
+			p.SetState(68)
 			p.Match(NimaParserT__12)
 			if p.HasError() {
 				// Recognition error - abort rule
 				goto errorExit
 			}
 		}
-		p.SetState(74)
+		p.SetState(72)
 		p.GetErrorHandler().Sync(p)
 		if p.HasError() {
 			goto errorExit
 		}
 		_la = p.GetTokenStream().LA(1)
 
-		for (int64(_la) & ^0x3f) == 0 && ((int64(1)<<_la)&14680064) != 0 {
+		for (int64(_la) & ^0x3f) == 0 && ((int64(1)<<_la)&7340032) != 0 {
 			{
-				p.SetState(71)
+				p.SetState(69)
 				p.SpawnOption()
 			}
 
-			p.SetState(76)
+			p.SetState(74)
 			p.GetErrorHandler().Sync(p)
 			if p.HasError() {
 				goto errorExit
@@ -1689,7 +1612,7 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 			_la = p.GetTokenStream().LA(1)
 		}
 		{
-			p.SetState(77)
+			p.SetState(75)
 			p.Match(NimaParserT__2)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -1701,7 +1624,7 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 		localctx = NewConvergeContext(p, localctx)
 		p.EnterOuterAlt(localctx, 8)
 		{
-			p.SetState(79)
+			p.SetState(77)
 			p.Match(NimaParserT__14)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -1709,14 +1632,14 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 			}
 		}
 		{
-			p.SetState(80)
+			p.SetState(78)
 			p.Match(NimaParserID)
 			if p.HasError() {
 				// Recognition error - abort rule
 				goto errorExit
 			}
 		}
-		p.SetState(86)
+		p.SetState(84)
 		p.GetErrorHandler().Sync(p)
 		if p.HasError() {
 			goto errorExit
@@ -1725,8 +1648,20 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 
 		if _la == NimaParserT__7 {
 			{
-				p.SetState(81)
+				p.SetState(79)
 				p.Match(NimaParserT__7)
+				if p.HasError() {
+					// Recognition error - abort rule
+					goto errorExit
+				}
+			}
+			{
+				p.SetState(80)
+				p.expr(0)
+			}
+			{
+				p.SetState(81)
+				p.Match(NimaParserT__8)
 				if p.HasError() {
 					// Recognition error - abort rule
 					goto errorExit
@@ -1736,22 +1671,10 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 				p.SetState(82)
 				p.expr(0)
 			}
-			{
-				p.SetState(83)
-				p.Match(NimaParserT__8)
-				if p.HasError() {
-					// Recognition error - abort rule
-					goto errorExit
-				}
-			}
-			{
-				p.SetState(84)
-				p.expr(0)
-			}
 
 		}
 		{
-			p.SetState(88)
+			p.SetState(86)
 			p.Match(NimaParserT__15)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -1759,7 +1682,7 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 			}
 		}
 		{
-			p.SetState(89)
+			p.SetState(87)
 			p.Match(NimaParserT__11)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -1767,11 +1690,11 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 			}
 		}
 		{
-			p.SetState(90)
+			p.SetState(88)
 			p.expr(0)
 		}
 		{
-			p.SetState(91)
+			p.SetState(89)
 			p.Match(NimaParserT__12)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -1779,7 +1702,7 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 			}
 		}
 		{
-			p.SetState(92)
+			p.SetState(90)
 			p.Match(NimaParserT__2)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -1788,10 +1711,10 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 		}
 
 	case NimaParserT__16:
-		localctx = NewColorContext(p, localctx)
+		localctx = NewBounceContext(p, localctx)
 		p.EnterOuterAlt(localctx, 9)
 		{
-			p.SetState(94)
+			p.SetState(92)
 			p.Match(NimaParserT__16)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -1799,11 +1722,11 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 			}
 		}
 		{
-			p.SetState(95)
-			p.Cor()
+			p.SetState(93)
+			p.BoolLit()
 		}
 		{
-			p.SetState(96)
+			p.SetState(94)
 			p.Match(NimaParserT__2)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -1812,10 +1735,10 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 		}
 
 	case NimaParserT__17:
-		localctx = NewBounceContext(p, localctx)
+		localctx = NewMaxVelocityContext(p, localctx)
 		p.EnterOuterAlt(localctx, 10)
 		{
-			p.SetState(98)
+			p.SetState(96)
 			p.Match(NimaParserT__17)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -1823,8 +1746,24 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 			}
 		}
 		{
+			p.SetState(97)
+			p.Match(NimaParserT__11)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
+		}
+		{
+			p.SetState(98)
+			p.expr(0)
+		}
+		{
 			p.SetState(99)
-			p.BoolLit()
+			p.Match(NimaParserT__12)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
 		}
 		{
 			p.SetState(100)
@@ -1836,7 +1775,7 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 		}
 
 	case NimaParserT__18:
-		localctx = NewMaxVelocityContext(p, localctx)
+		localctx = NewWaitContext(p, localctx)
 		p.EnterOuterAlt(localctx, 11)
 		{
 			p.SetState(102)
@@ -1868,46 +1807,6 @@ func (p *NimaParser) Instrucao() (localctx IInstrucaoContext) {
 		}
 		{
 			p.SetState(106)
-			p.Match(NimaParserT__2)
-			if p.HasError() {
-				// Recognition error - abort rule
-				goto errorExit
-			}
-		}
-
-	case NimaParserT__19:
-		localctx = NewWaitContext(p, localctx)
-		p.EnterOuterAlt(localctx, 12)
-		{
-			p.SetState(108)
-			p.Match(NimaParserT__19)
-			if p.HasError() {
-				// Recognition error - abort rule
-				goto errorExit
-			}
-		}
-		{
-			p.SetState(109)
-			p.Match(NimaParserT__11)
-			if p.HasError() {
-				// Recognition error - abort rule
-				goto errorExit
-			}
-		}
-		{
-			p.SetState(110)
-			p.expr(0)
-		}
-		{
-			p.SetState(111)
-			p.Match(NimaParserT__12)
-			if p.HasError() {
-				// Recognition error - abort rule
-				goto errorExit
-			}
-		}
-		{
-			p.SetState(112)
 			p.Match(NimaParserT__2)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -2028,25 +1927,25 @@ func (s *SpawnOptionContext) Accept(visitor antlr.ParseTreeVisitor) interface{} 
 func (p *NimaParser) SpawnOption() (localctx ISpawnOptionContext) {
 	localctx = NewSpawnOptionContext(p, p.GetParserRuleContext(), p.GetState())
 	p.EnterRule(localctx, 4, NimaParserRULE_spawnOption)
-	p.SetState(131)
+	p.SetState(125)
 	p.GetErrorHandler().Sync(p)
 	if p.HasError() {
 		goto errorExit
 	}
 
 	switch p.GetTokenStream().LA(1) {
-	case NimaParserT__20:
+	case NimaParserT__19:
 		p.EnterOuterAlt(localctx, 1)
 		{
-			p.SetState(116)
-			p.Match(NimaParserT__20)
+			p.SetState(110)
+			p.Match(NimaParserT__19)
 			if p.HasError() {
 				// Recognition error - abort rule
 				goto errorExit
 			}
 		}
 		{
-			p.SetState(117)
+			p.SetState(111)
 			p.Match(NimaParserT__11)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -2054,11 +1953,42 @@ func (p *NimaParser) SpawnOption() (localctx ISpawnOptionContext) {
 			}
 		}
 		{
-			p.SetState(118)
+			p.SetState(112)
 			p.expr(0)
 		}
 		{
-			p.SetState(119)
+			p.SetState(113)
+			p.Match(NimaParserT__12)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
+		}
+
+	case NimaParserT__20:
+		p.EnterOuterAlt(localctx, 2)
+		{
+			p.SetState(115)
+			p.Match(NimaParserT__20)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
+		}
+		{
+			p.SetState(116)
+			p.Match(NimaParserT__11)
+			if p.HasError() {
+				// Recognition error - abort rule
+				goto errorExit
+			}
+		}
+		{
+			p.SetState(117)
+			p.expr(0)
+		}
+		{
+			p.SetState(118)
 			p.Match(NimaParserT__12)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -2067,9 +1997,9 @@ func (p *NimaParser) SpawnOption() (localctx ISpawnOptionContext) {
 		}
 
 	case NimaParserT__21:
-		p.EnterOuterAlt(localctx, 2)
+		p.EnterOuterAlt(localctx, 3)
 		{
-			p.SetState(121)
+			p.SetState(120)
 			p.Match(NimaParserT__21)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -2077,50 +2007,19 @@ func (p *NimaParser) SpawnOption() (localctx ISpawnOptionContext) {
 			}
 		}
 		{
-			p.SetState(122)
+			p.SetState(121)
 			p.Match(NimaParserT__11)
 			if p.HasError() {
 				// Recognition error - abort rule
 				goto errorExit
 			}
+		}
+		{
+			p.SetState(122)
+			p.expr(0)
 		}
 		{
 			p.SetState(123)
-			p.expr(0)
-		}
-		{
-			p.SetState(124)
-			p.Match(NimaParserT__12)
-			if p.HasError() {
-				// Recognition error - abort rule
-				goto errorExit
-			}
-		}
-
-	case NimaParserT__22:
-		p.EnterOuterAlt(localctx, 3)
-		{
-			p.SetState(126)
-			p.Match(NimaParserT__22)
-			if p.HasError() {
-				// Recognition error - abort rule
-				goto errorExit
-			}
-		}
-		{
-			p.SetState(127)
-			p.Match(NimaParserT__11)
-			if p.HasError() {
-				// Recognition error - abort rule
-				goto errorExit
-			}
-		}
-		{
-			p.SetState(128)
-			p.expr(0)
-		}
-		{
-			p.SetState(129)
 			p.Match(NimaParserT__12)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -2131,108 +2030,6 @@ func (p *NimaParser) SpawnOption() (localctx ISpawnOptionContext) {
 	default:
 		p.SetError(antlr.NewNoViableAltException(p, nil, nil, nil, nil, nil))
 		goto errorExit
-	}
-
-errorExit:
-	if p.HasError() {
-		v := p.GetError()
-		localctx.SetException(v)
-		p.GetErrorHandler().ReportError(p, v)
-		p.GetErrorHandler().Recover(p, v)
-		p.SetError(nil)
-	}
-	p.ExitRule()
-	return localctx
-	goto errorExit // Trick to prevent compiler error if the label is not used
-}
-
-// ICorContext is an interface to support dynamic dispatch.
-type ICorContext interface {
-	antlr.ParserRuleContext
-
-	// GetParser returns the parser.
-	GetParser() antlr.Parser
-	// IsCorContext differentiates from other interfaces.
-	IsCorContext()
-}
-
-type CorContext struct {
-	antlr.BaseParserRuleContext
-	parser antlr.Parser
-}
-
-func NewEmptyCorContext() *CorContext {
-	var p = new(CorContext)
-	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
-	p.RuleIndex = NimaParserRULE_cor
-	return p
-}
-
-func InitEmptyCorContext(p *CorContext) {
-	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, nil, -1)
-	p.RuleIndex = NimaParserRULE_cor
-}
-
-func (*CorContext) IsCorContext() {}
-
-func NewCorContext(parser antlr.Parser, parent antlr.ParserRuleContext, invokingState int) *CorContext {
-	var p = new(CorContext)
-
-	antlr.InitBaseParserRuleContext(&p.BaseParserRuleContext, parent, invokingState)
-
-	p.parser = parser
-	p.RuleIndex = NimaParserRULE_cor
-
-	return p
-}
-
-func (s *CorContext) GetParser() antlr.Parser { return s.parser }
-func (s *CorContext) GetRuleContext() antlr.RuleContext {
-	return s
-}
-
-func (s *CorContext) ToStringTree(ruleNames []string, recog antlr.Recognizer) string {
-	return antlr.TreesStringTree(s, ruleNames, recog)
-}
-
-func (s *CorContext) EnterRule(listener antlr.ParseTreeListener) {
-	if listenerT, ok := listener.(NimaListener); ok {
-		listenerT.EnterCor(s)
-	}
-}
-
-func (s *CorContext) ExitRule(listener antlr.ParseTreeListener) {
-	if listenerT, ok := listener.(NimaListener); ok {
-		listenerT.ExitCor(s)
-	}
-}
-
-func (s *CorContext) Accept(visitor antlr.ParseTreeVisitor) interface{} {
-	switch t := visitor.(type) {
-	case NimaVisitor:
-		return t.VisitCor(s)
-
-	default:
-		return t.VisitChildren(s)
-	}
-}
-
-func (p *NimaParser) Cor() (localctx ICorContext) {
-	localctx = NewCorContext(p, p.GetParserRuleContext(), p.GetState())
-	p.EnterRule(localctx, 6, NimaParserRULE_cor)
-	var _la int
-
-	p.EnterOuterAlt(localctx, 1)
-	{
-		p.SetState(133)
-		_la = p.GetTokenStream().LA(1)
-
-		if !((int64(_la) & ^0x3f) == 0 && ((int64(1)<<_la)&68702699520) != 0) {
-			p.GetErrorHandler().RecoverInline(p)
-		} else {
-			p.GetErrorHandler().ReportMatch(p)
-			p.Consume()
-		}
 	}
 
 errorExit:
@@ -2321,15 +2118,15 @@ func (s *BoolLitContext) Accept(visitor antlr.ParseTreeVisitor) interface{} {
 
 func (p *NimaParser) BoolLit() (localctx IBoolLitContext) {
 	localctx = NewBoolLitContext(p, p.GetParserRuleContext(), p.GetState())
-	p.EnterRule(localctx, 8, NimaParserRULE_boolLit)
+	p.EnterRule(localctx, 6, NimaParserRULE_boolLit)
 	var _la int
 
 	p.EnterOuterAlt(localctx, 1)
 	{
-		p.SetState(135)
+		p.SetState(127)
 		_la = p.GetTokenStream().LA(1)
 
-		if !(_la == NimaParserT__35 || _la == NimaParserT__36) {
+		if !(_la == NimaParserT__22 || _la == NimaParserT__23) {
 			p.GetErrorHandler().RecoverInline(p)
 		} else {
 			p.GetErrorHandler().ReportMatch(p)
@@ -2423,15 +2220,15 @@ func (s *TipoContext) Accept(visitor antlr.ParseTreeVisitor) interface{} {
 
 func (p *NimaParser) Tipo() (localctx ITipoContext) {
 	localctx = NewTipoContext(p, p.GetParserRuleContext(), p.GetState())
-	p.EnterRule(localctx, 10, NimaParserRULE_tipo)
+	p.EnterRule(localctx, 8, NimaParserRULE_tipo)
 	var _la int
 
 	p.EnterOuterAlt(localctx, 1)
 	{
-		p.SetState(137)
+		p.SetState(129)
 		_la = p.GetTokenStream().LA(1)
 
-		if !((int64(_la) & ^0x3f) == 0 && ((int64(1)<<_la)&1924145348608) != 0) {
+		if !((int64(_la) & ^0x3f) == 0 && ((int64(1)<<_la)&234881024) != 0) {
 			p.GetErrorHandler().RecoverInline(p)
 		} else {
 			p.GetErrorHandler().ReportMatch(p)
@@ -2572,32 +2369,32 @@ func (s *BlockContext) Accept(visitor antlr.ParseTreeVisitor) interface{} {
 
 func (p *NimaParser) Block() (localctx IBlockContext) {
 	localctx = NewBlockContext(p, p.GetParserRuleContext(), p.GetState())
-	p.EnterRule(localctx, 12, NimaParserRULE_block)
+	p.EnterRule(localctx, 10, NimaParserRULE_block)
 	var _la int
 
 	p.EnterOuterAlt(localctx, 1)
 	{
-		p.SetState(139)
-		p.Match(NimaParserT__40)
+		p.SetState(131)
+		p.Match(NimaParserT__27)
 		if p.HasError() {
 			// Recognition error - abort rule
 			goto errorExit
 		}
 	}
-	p.SetState(143)
+	p.SetState(135)
 	p.GetErrorHandler().Sync(p)
 	if p.HasError() {
 		goto errorExit
 	}
 	_la = p.GetTokenStream().LA(1)
 
-	for ((int64(_la) & ^0x3f) == 0 && ((int64(1)<<_la)&2017490) != 0) || _la == NimaParserID {
+	for (int64(_la) & ^0x3f) == 0 && ((int64(1)<<_la)&36028797019932882) != 0 {
 		{
-			p.SetState(140)
+			p.SetState(132)
 			p.Instrucao()
 		}
 
-		p.SetState(145)
+		p.SetState(137)
 		p.GetErrorHandler().Sync(p)
 		if p.HasError() {
 			goto errorExit
@@ -2605,8 +2402,8 @@ func (p *NimaParser) Block() (localctx IBlockContext) {
 		_la = p.GetTokenStream().LA(1)
 	}
 	{
-		p.SetState(146)
-		p.Match(NimaParserT__41)
+		p.SetState(138)
+		p.Match(NimaParserT__28)
 		if p.HasError() {
 			// Recognition error - abort rule
 			goto errorExit
@@ -2756,11 +2553,67 @@ func (s *ShapeBodyContext) Accept(visitor antlr.ParseTreeVisitor) interface{} {
 
 func (p *NimaParser) ShapeBody() (localctx IShapeBodyContext) {
 	localctx = NewShapeBodyContext(p, p.GetParserRuleContext(), p.GetState())
-	p.EnterRule(localctx, 14, NimaParserRULE_shapeBody)
+	p.EnterRule(localctx, 12, NimaParserRULE_shapeBody)
 	p.EnterOuterAlt(localctx, 1)
 	{
+		p.SetState(140)
+		p.Match(NimaParserT__27)
+		if p.HasError() {
+			// Recognition error - abort rule
+			goto errorExit
+		}
+	}
+	{
+		p.SetState(141)
+		p.Match(NimaParserID)
+		if p.HasError() {
+			// Recognition error - abort rule
+			goto errorExit
+		}
+	}
+	{
+		p.SetState(142)
+		p.Match(NimaParserT__1)
+		if p.HasError() {
+			// Recognition error - abort rule
+			goto errorExit
+		}
+	}
+	{
+		p.SetState(143)
+		p.expr(0)
+	}
+	{
+		p.SetState(144)
+		p.Match(NimaParserT__2)
+		if p.HasError() {
+			// Recognition error - abort rule
+			goto errorExit
+		}
+	}
+	{
+		p.SetState(145)
+		p.Match(NimaParserID)
+		if p.HasError() {
+			// Recognition error - abort rule
+			goto errorExit
+		}
+	}
+	{
+		p.SetState(146)
+		p.Match(NimaParserT__1)
+		if p.HasError() {
+			// Recognition error - abort rule
+			goto errorExit
+		}
+	}
+	{
+		p.SetState(147)
+		p.expr(0)
+	}
+	{
 		p.SetState(148)
-		p.Match(NimaParserT__40)
+		p.Match(NimaParserT__2)
 		if p.HasError() {
 			// Recognition error - abort rule
 			goto errorExit
@@ -2768,63 +2621,7 @@ func (p *NimaParser) ShapeBody() (localctx IShapeBodyContext) {
 	}
 	{
 		p.SetState(149)
-		p.Match(NimaParserID)
-		if p.HasError() {
-			// Recognition error - abort rule
-			goto errorExit
-		}
-	}
-	{
-		p.SetState(150)
-		p.Match(NimaParserT__1)
-		if p.HasError() {
-			// Recognition error - abort rule
-			goto errorExit
-		}
-	}
-	{
-		p.SetState(151)
-		p.expr(0)
-	}
-	{
-		p.SetState(152)
-		p.Match(NimaParserT__2)
-		if p.HasError() {
-			// Recognition error - abort rule
-			goto errorExit
-		}
-	}
-	{
-		p.SetState(153)
-		p.Match(NimaParserID)
-		if p.HasError() {
-			// Recognition error - abort rule
-			goto errorExit
-		}
-	}
-	{
-		p.SetState(154)
-		p.Match(NimaParserT__1)
-		if p.HasError() {
-			// Recognition error - abort rule
-			goto errorExit
-		}
-	}
-	{
-		p.SetState(155)
-		p.expr(0)
-	}
-	{
-		p.SetState(156)
-		p.Match(NimaParserT__2)
-		if p.HasError() {
-			// Recognition error - abort rule
-			goto errorExit
-		}
-	}
-	{
-		p.SetState(157)
-		p.Match(NimaParserT__41)
+		p.Match(NimaParserT__28)
 		if p.HasError() {
 			// Recognition error - abort rule
 			goto errorExit
@@ -3890,14 +3687,14 @@ func (p *NimaParser) expr(_p int) (localctx IExprContext) {
 	localctx = NewExprContext(p, p.GetParserRuleContext(), _parentState)
 	var _prevctx IExprContext = localctx
 	var _ antlr.ParserRuleContext = _prevctx // TODO: To prevent unused variable warning.
-	_startState := 16
-	p.EnterRecursionRule(localctx, 16, NimaParserRULE_expr, _p)
+	_startState := 14
+	p.EnterRecursionRule(localctx, 14, NimaParserRULE_expr, _p)
 	var _la int
 
 	var _alt int
 
 	p.EnterOuterAlt(localctx, 1)
-	p.SetState(186)
+	p.SetState(178)
 	p.GetErrorHandler().Sync(p)
 	if p.HasError() {
 		goto errorExit
@@ -3910,7 +3707,7 @@ func (p *NimaParser) expr(_p int) (localctx IExprContext) {
 		_prevctx = localctx
 
 		{
-			p.SetState(160)
+			p.SetState(152)
 			p.Match(NimaParserT__11)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -3918,11 +3715,11 @@ func (p *NimaParser) expr(_p int) (localctx IExprContext) {
 			}
 		}
 		{
-			p.SetState(161)
+			p.SetState(153)
 			p.expr(0)
 		}
 		{
-			p.SetState(162)
+			p.SetState(154)
 			p.Match(NimaParserT__12)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -3930,32 +3727,32 @@ func (p *NimaParser) expr(_p int) (localctx IExprContext) {
 			}
 		}
 
-	case NimaParserT__42:
+	case NimaParserT__29:
 		localctx = NewNegativoContext(p, localctx)
 		p.SetParserRuleContext(localctx)
 		_prevctx = localctx
 		{
-			p.SetState(164)
-			p.Match(NimaParserT__42)
+			p.SetState(156)
+			p.Match(NimaParserT__29)
 			if p.HasError() {
 				// Recognition error - abort rule
 				goto errorExit
 			}
 		}
 		{
-			p.SetState(165)
+			p.SetState(157)
 			p.expr(15)
 		}
 
-	case NimaParserT__43, NimaParserT__44, NimaParserT__45, NimaParserT__46:
+	case NimaParserT__30, NimaParserT__31, NimaParserT__32, NimaParserT__33:
 		localctx = NewFuncaoContext(p, localctx)
 		p.SetParserRuleContext(localctx)
 		_prevctx = localctx
 		{
-			p.SetState(166)
+			p.SetState(158)
 			_la = p.GetTokenStream().LA(1)
 
-			if !((int64(_la) & ^0x3f) == 0 && ((int64(1)<<_la)&263882790666240) != 0) {
+			if !((int64(_la) & ^0x3f) == 0 && ((int64(1)<<_la)&32212254720) != 0) {
 				p.GetErrorHandler().RecoverInline(p)
 			} else {
 				p.GetErrorHandler().ReportMatch(p)
@@ -3963,7 +3760,7 @@ func (p *NimaParser) expr(_p int) (localctx IExprContext) {
 			}
 		}
 		{
-			p.SetState(167)
+			p.SetState(159)
 			p.Match(NimaParserT__11)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -3971,11 +3768,11 @@ func (p *NimaParser) expr(_p int) (localctx IExprContext) {
 			}
 		}
 		{
-			p.SetState(168)
+			p.SetState(160)
 			p.expr(0)
 		}
 		{
-			p.SetState(169)
+			p.SetState(161)
 			p.Match(NimaParserT__12)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -3983,20 +3780,20 @@ func (p *NimaParser) expr(_p int) (localctx IExprContext) {
 			}
 		}
 
-	case NimaParserT__47:
+	case NimaParserT__34:
 		localctx = NewPotenciaContext(p, localctx)
 		p.SetParserRuleContext(localctx)
 		_prevctx = localctx
 		{
-			p.SetState(171)
-			p.Match(NimaParserT__47)
+			p.SetState(163)
+			p.Match(NimaParserT__34)
 			if p.HasError() {
 				// Recognition error - abort rule
 				goto errorExit
 			}
 		}
 		{
-			p.SetState(172)
+			p.SetState(164)
 			p.Match(NimaParserT__11)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -4004,23 +3801,23 @@ func (p *NimaParser) expr(_p int) (localctx IExprContext) {
 			}
 		}
 		{
-			p.SetState(173)
+			p.SetState(165)
 			p.expr(0)
 		}
 		{
-			p.SetState(174)
-			p.Match(NimaParserT__48)
+			p.SetState(166)
+			p.Match(NimaParserT__35)
 			if p.HasError() {
 				// Recognition error - abort rule
 				goto errorExit
 			}
 		}
 		{
-			p.SetState(175)
+			p.SetState(167)
 			p.expr(0)
 		}
 		{
-			p.SetState(176)
+			p.SetState(168)
 			p.Match(NimaParserT__12)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -4028,30 +3825,30 @@ func (p *NimaParser) expr(_p int) (localctx IExprContext) {
 			}
 		}
 
-	case NimaParserT__58:
+	case NimaParserT__45:
 		localctx = NewNegacaoContext(p, localctx)
 		p.SetParserRuleContext(localctx)
 		_prevctx = localctx
 		{
-			p.SetState(178)
-			p.Match(NimaParserT__58)
+			p.SetState(170)
+			p.Match(NimaParserT__45)
 			if p.HasError() {
 				// Recognition error - abort rule
 				goto errorExit
 			}
 		}
 		{
-			p.SetState(179)
+			p.SetState(171)
 			p.expr(9)
 		}
 
-	case NimaParserT__61:
+	case NimaParserT__48:
 		localctx = NewPiContext(p, localctx)
 		p.SetParserRuleContext(localctx)
 		_prevctx = localctx
 		{
-			p.SetState(180)
-			p.Match(NimaParserT__61)
+			p.SetState(172)
+			p.Match(NimaParserT__48)
 			if p.HasError() {
 				// Recognition error - abort rule
 				goto errorExit
@@ -4063,7 +3860,7 @@ func (p *NimaParser) expr(_p int) (localctx IExprContext) {
 		p.SetParserRuleContext(localctx)
 		_prevctx = localctx
 		{
-			p.SetState(181)
+			p.SetState(173)
 			p.Match(NimaParserINT)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -4076,7 +3873,7 @@ func (p *NimaParser) expr(_p int) (localctx IExprContext) {
 		p.SetParserRuleContext(localctx)
 		_prevctx = localctx
 		{
-			p.SetState(182)
+			p.SetState(174)
 			p.Match(NimaParserFLOAT)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -4089,7 +3886,7 @@ func (p *NimaParser) expr(_p int) (localctx IExprContext) {
 		p.SetParserRuleContext(localctx)
 		_prevctx = localctx
 		{
-			p.SetState(183)
+			p.SetState(175)
 			p.Match(NimaParserSTRING)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -4097,15 +3894,15 @@ func (p *NimaParser) expr(_p int) (localctx IExprContext) {
 			}
 		}
 
-	case NimaParserT__35, NimaParserT__36:
+	case NimaParserT__22, NimaParserT__23:
 		localctx = NewBooleanoContext(p, localctx)
 		p.SetParserRuleContext(localctx)
 		_prevctx = localctx
 		{
-			p.SetState(184)
+			p.SetState(176)
 			_la = p.GetTokenStream().LA(1)
 
-			if !(_la == NimaParserT__35 || _la == NimaParserT__36) {
+			if !(_la == NimaParserT__22 || _la == NimaParserT__23) {
 				p.GetErrorHandler().RecoverInline(p)
 			} else {
 				p.GetErrorHandler().ReportMatch(p)
@@ -4118,7 +3915,7 @@ func (p *NimaParser) expr(_p int) (localctx IExprContext) {
 		p.SetParserRuleContext(localctx)
 		_prevctx = localctx
 		{
-			p.SetState(185)
+			p.SetState(177)
 			p.Match(NimaParserID)
 			if p.HasError() {
 				// Recognition error - abort rule
@@ -4131,7 +3928,7 @@ func (p *NimaParser) expr(_p int) (localctx IExprContext) {
 		goto errorExit
 	}
 	p.GetParserRuleContext().SetStop(p.GetTokenStream().LT(-1))
-	p.SetState(205)
+	p.SetState(197)
 	p.GetErrorHandler().Sync(p)
 	if p.HasError() {
 		goto errorExit
@@ -4146,7 +3943,7 @@ func (p *NimaParser) expr(_p int) (localctx IExprContext) {
 				p.TriggerExitRuleEvent()
 			}
 			_prevctx = localctx
-			p.SetState(203)
+			p.SetState(195)
 			p.GetErrorHandler().Sync(p)
 			if p.HasError() {
 				goto errorExit
@@ -4156,14 +3953,14 @@ func (p *NimaParser) expr(_p int) (localctx IExprContext) {
 			case 1:
 				localctx = NewMultDivContext(p, NewExprContext(p, _parentctx, _parentState))
 				p.PushNewRecursionContext(localctx, _startState, NimaParserRULE_expr)
-				p.SetState(188)
+				p.SetState(180)
 
 				if !(p.Precpred(p.GetParserRuleContext(), 12)) {
 					p.SetError(antlr.NewFailedPredicateException(p, "p.Precpred(p.GetParserRuleContext(), 12)", ""))
 					goto errorExit
 				}
 				{
-					p.SetState(189)
+					p.SetState(181)
 
 					var _lt = p.GetTokenStream().LT(1)
 
@@ -4171,7 +3968,7 @@ func (p *NimaParser) expr(_p int) (localctx IExprContext) {
 
 					_la = p.GetTokenStream().LA(1)
 
-					if !(_la == NimaParserT__49 || _la == NimaParserT__50) {
+					if !(_la == NimaParserT__36 || _la == NimaParserT__37) {
 						var _ri = p.GetErrorHandler().RecoverInline(p)
 
 						localctx.(*MultDivContext).op = _ri
@@ -4181,21 +3978,21 @@ func (p *NimaParser) expr(_p int) (localctx IExprContext) {
 					}
 				}
 				{
-					p.SetState(190)
+					p.SetState(182)
 					p.expr(13)
 				}
 
 			case 2:
 				localctx = NewSomaSubContext(p, NewExprContext(p, _parentctx, _parentState))
 				p.PushNewRecursionContext(localctx, _startState, NimaParserRULE_expr)
-				p.SetState(191)
+				p.SetState(183)
 
 				if !(p.Precpred(p.GetParserRuleContext(), 11)) {
 					p.SetError(antlr.NewFailedPredicateException(p, "p.Precpred(p.GetParserRuleContext(), 11)", ""))
 					goto errorExit
 				}
 				{
-					p.SetState(192)
+					p.SetState(184)
 
 					var _lt = p.GetTokenStream().LT(1)
 
@@ -4203,7 +4000,7 @@ func (p *NimaParser) expr(_p int) (localctx IExprContext) {
 
 					_la = p.GetTokenStream().LA(1)
 
-					if !(_la == NimaParserT__42 || _la == NimaParserT__51) {
+					if !(_la == NimaParserT__29 || _la == NimaParserT__38) {
 						var _ri = p.GetErrorHandler().RecoverInline(p)
 
 						localctx.(*SomaSubContext).op = _ri
@@ -4213,21 +4010,21 @@ func (p *NimaParser) expr(_p int) (localctx IExprContext) {
 					}
 				}
 				{
-					p.SetState(193)
+					p.SetState(185)
 					p.expr(12)
 				}
 
 			case 3:
 				localctx = NewComparacaoContext(p, NewExprContext(p, _parentctx, _parentState))
 				p.PushNewRecursionContext(localctx, _startState, NimaParserRULE_expr)
-				p.SetState(194)
+				p.SetState(186)
 
 				if !(p.Precpred(p.GetParserRuleContext(), 10)) {
 					p.SetError(antlr.NewFailedPredicateException(p, "p.Precpred(p.GetParserRuleContext(), 10)", ""))
 					goto errorExit
 				}
 				{
-					p.SetState(195)
+					p.SetState(187)
 
 					var _lt = p.GetTokenStream().LT(1)
 
@@ -4235,7 +4032,7 @@ func (p *NimaParser) expr(_p int) (localctx IExprContext) {
 
 					_la = p.GetTokenStream().LA(1)
 
-					if !((int64(_la) & ^0x3f) == 0 && ((int64(1)<<_la)&567453553048682496) != 0) {
+					if !((int64(_la) & ^0x3f) == 0 && ((int64(1)<<_la)&69269232549888) != 0) {
 						var _ri = p.GetErrorHandler().RecoverInline(p)
 
 						localctx.(*ComparacaoContext).op = _ri
@@ -4245,51 +4042,51 @@ func (p *NimaParser) expr(_p int) (localctx IExprContext) {
 					}
 				}
 				{
-					p.SetState(196)
+					p.SetState(188)
 					p.expr(11)
 				}
 
 			case 4:
 				localctx = NewELogicoContext(p, NewExprContext(p, _parentctx, _parentState))
 				p.PushNewRecursionContext(localctx, _startState, NimaParserRULE_expr)
-				p.SetState(197)
+				p.SetState(189)
 
 				if !(p.Precpred(p.GetParserRuleContext(), 8)) {
 					p.SetError(antlr.NewFailedPredicateException(p, "p.Precpred(p.GetParserRuleContext(), 8)", ""))
 					goto errorExit
 				}
 				{
-					p.SetState(198)
-					p.Match(NimaParserT__59)
+					p.SetState(190)
+					p.Match(NimaParserT__46)
 					if p.HasError() {
 						// Recognition error - abort rule
 						goto errorExit
 					}
 				}
 				{
-					p.SetState(199)
+					p.SetState(191)
 					p.expr(9)
 				}
 
 			case 5:
 				localctx = NewOuLogicoContext(p, NewExprContext(p, _parentctx, _parentState))
 				p.PushNewRecursionContext(localctx, _startState, NimaParserRULE_expr)
-				p.SetState(200)
+				p.SetState(192)
 
 				if !(p.Precpred(p.GetParserRuleContext(), 7)) {
 					p.SetError(antlr.NewFailedPredicateException(p, "p.Precpred(p.GetParserRuleContext(), 7)", ""))
 					goto errorExit
 				}
 				{
-					p.SetState(201)
-					p.Match(NimaParserT__60)
+					p.SetState(193)
+					p.Match(NimaParserT__47)
 					if p.HasError() {
 						// Recognition error - abort rule
 						goto errorExit
 					}
 				}
 				{
-					p.SetState(202)
+					p.SetState(194)
 					p.expr(8)
 				}
 
@@ -4298,7 +4095,7 @@ func (p *NimaParser) expr(_p int) (localctx IExprContext) {
 			}
 
 		}
-		p.SetState(207)
+		p.SetState(199)
 		p.GetErrorHandler().Sync(p)
 		if p.HasError() {
 			goto errorExit
@@ -4324,7 +4121,7 @@ errorExit:
 
 func (p *NimaParser) Sempred(localctx antlr.RuleContext, ruleIndex, predIndex int) bool {
 	switch ruleIndex {
-	case 8:
+	case 7:
 		var t *ExprContext = nil
 		if localctx != nil {
 			t = localctx.(*ExprContext)

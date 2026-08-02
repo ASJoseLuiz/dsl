@@ -43,10 +43,6 @@ func (v *BaseNimaVisitor) VisitConverge(ctx *ConvergeContext) interface{} {
 	return v.VisitChildren(ctx)
 }
 
-func (v *BaseNimaVisitor) VisitColor(ctx *ColorContext) interface{} {
-	return v.VisitChildren(ctx)
-}
-
 func (v *BaseNimaVisitor) VisitBounce(ctx *BounceContext) interface{} {
 	return v.VisitChildren(ctx)
 }
@@ -60,10 +56,6 @@ func (v *BaseNimaVisitor) VisitWait(ctx *WaitContext) interface{} {
 }
 
 func (v *BaseNimaVisitor) VisitSpawnOption(ctx *SpawnOptionContext) interface{} {
-	return v.VisitChildren(ctx)
-}
-
-func (v *BaseNimaVisitor) VisitCor(ctx *CorContext) interface{} {
 	return v.VisitChildren(ctx)
 }
 
