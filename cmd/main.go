@@ -83,12 +83,7 @@ func main() {
 
 	eng := engine.New(engine.DefaultConfig())
 	interp := engine.NewInterpreter(eng)
+	interp.Visit(tree)
 
-	serverErr := make(chan error, 1)
-	go func() { serverErr <- web.Serve(":9090", eng) }()
-
-	fmt.Println("Servindo em http://localhost:9090 — abra o navegador para acompanhar a animação.")
-	go interp.Visit(tree)
-
-	log.Fatal(<-serverErr)
+	log.Fatal(web.Serve(":9090", eng))
 }

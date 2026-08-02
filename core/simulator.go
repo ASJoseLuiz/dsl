@@ -3,10 +3,9 @@ package core
 import "simlamb/internal"
 
 type ParticleState struct {
-	X, Y    float64
-	Radius  float64
-	Color   string
-	State   string
+	X, Y   float64
+	Radius float64
+	State  string
 }
 
 type Frame struct {
@@ -33,7 +32,6 @@ func (s *Simulator) Frame() Frame {
 			X:      p.X,
 			Y:      p.Y,
 			Radius: p.Radius,
-			Color:  p.Color,
 		}
 	}
 	return Frame{Tick: s.Tick, Particles: particles}

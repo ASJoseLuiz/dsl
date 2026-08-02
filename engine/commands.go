@@ -9,17 +9,8 @@ import (
 type SpawnParams struct {
 	Count        int
 	Radius       float64
-	Velocity     float64
-	Acceleration float64 
-}
-
-func (e *Engine) SetColor(name string) error {
-	hex, err := internal.ResolveColor(name)
-	if err != nil {
-		return err
-	}
-	e.Simulator.Space.SetColor(hex)
-	return nil
+	Velocity     float64 // -1 = usar default
+	Acceleration float64 // -1 = usar default
 }
 
 func (e *Engine) SetBounce(enabled bool) {

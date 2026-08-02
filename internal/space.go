@@ -3,9 +3,8 @@ package internal
 import "math/rand/v2"
 
 type ParticleSnapshot struct {
-	X, Y     float64
-	Radius   float64
-	Color    string
+	X, Y   float64
+	Radius float64
 }
 
 type Space struct {
@@ -15,7 +14,6 @@ type Space struct {
 	maxVelocity float64
 	strength    float64
 	bounce      bool
-	color       string
 }
 
 func NewSpace(width, height, maxVelocity, strength float64) *Space {
@@ -25,12 +23,7 @@ func NewSpace(width, height, maxVelocity, strength float64) *Space {
 		maxVelocity: maxVelocity,
 		strength:    strength,
 		bounce:      true,
-		color:       "#7F77DD",
 	}
-}
-
-func (s *Space) SetColor(color string) {
-	s.color = color
 }
 
 func (s *Space) SetBounce(enabled bool) {
@@ -60,7 +53,6 @@ func (s *Space) Spawn(count int, radius, acceleration, velocity, dt float64) {
 			velocity:     vel,
 			acceleration: vec2d{},
 			radius:       radius,
-			color:        s.color,
 		})
 	}
 }
@@ -96,7 +88,6 @@ func (s *Space) Snapshots() []ParticleSnapshot {
 			X:      p.position.x,
 			Y:      p.position.y,
 			Radius: p.radius,
-			Color:  p.color,
 		}
 	}
 	return out

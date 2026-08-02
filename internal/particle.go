@@ -13,7 +13,6 @@ type Particle struct {
 	velocity     vec2d
 	acceleration vec2d
 	radius       float64
-	color        string
 	behavior     Behavior
 	target       vec2d
 }

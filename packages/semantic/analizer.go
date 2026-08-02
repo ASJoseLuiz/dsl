@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"strings"
 
-	"simlamb/internal"
 	"simlamb/packages/parser"
 
 	"github.com/antlr4-go/antlr/v4"
@@ -282,7 +281,10 @@ func (a *Analyzer) VisitSpawn(ctx *parser.SpawnContext) interface{} {
 
 	seen := map[string]bool{}
 	for _, opt := range ctx.AllSpawnOption() {
-		label := opt.GetStart().GetText()
+		label := spawnOptionName(opt)
+		if label == "" {
+			continue
+		}
 		if seen[label] {
 			a.Errors = append(a.Errors, &SemanticError{
 				Msg:  fmt.Sprintf("Opção '%s' duplicada em spawn", label),
@@ -358,23 +360,17 @@ func (a *Analyzer) VisitConverge(ctx *parser.ConvergeContext) interface{} {
 	return nil
 }
 
-func (a *Analyzer) VisitColor(ctx *parser.ColorContext) interface{} {
-	if ctx.Cor() != nil {
-		a.Visit(ctx.Cor())
+func spawnOptionName(opt parser.ISpawnOptionContext) string {
+	for _, child := range opt.GetChildren() {
+		if t, ok := child.(antlr.TerminalNode); ok {
+			name := strings.ToLower(t.GetText())
+			switch name {
+			case "radius", "velocity", "acceleration":
+				return name
+			}
+		}
 	}
-	return nil
-}
-
-func (a *Analyzer) VisitCor(ctx *parser.CorContext) interface{} {
-	name := strings.ToLower(ctx.GetText())
-	if _, err := internal.ResolveColor(name); err != nil {
-		a.Errors = append(a.Errors, &SemanticError{
-			Msg:  err.Error(),
-			Line: ctx.GetStart().GetLine(),
-			Col:  ctx.GetStart().GetColumn(),
-		})
-	}
-	return "color"
+	return ""
 }
 
 func (a *Analyzer) VisitBounce(ctx *parser.BounceContext) interface{} {

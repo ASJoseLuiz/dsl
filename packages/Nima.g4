@@ -13,7 +13,6 @@ instrucao
     | 'converge' ID
         ('from' expr 'to' expr)?
         'strength' '(' expr ')' ';'                        # Converge
-    | 'color' cor ';'                                      # Color
     | 'bounce' boolLit ';'                                 # Bounce
     | 'maxVelocity' '(' expr ')' ';'                       # MaxVelocity
     | 'wait' '(' expr ')' ';'                              # Wait
@@ -23,11 +22,6 @@ spawnOption
     : 'radius' '(' expr ')'
     | 'velocity' '(' expr ')'
     | 'acceleration' '(' expr ')'
-    ;
-
-cor
-    : 'red' | 'blue' | 'purple' | 'white' | 'green' | 'yellow' | 'orange'
-    | 'black' | 'cyan' | 'magenta' | 'pink' | 'gray'
     ;
 
 boolLit

@@ -17,7 +17,7 @@ source.onmessage = (e) => {
   for (const p of frame.Particles) {
     ctx.beginPath();
     ctx.arc(p.X, p.Y, p.Radius || 3, 0, Math.PI * 2);
-    ctx.fillStyle = p.Color || '#7F77DD';
+    ctx.fillStyle = '#7F77DD';
     ctx.fill();
   }
 };

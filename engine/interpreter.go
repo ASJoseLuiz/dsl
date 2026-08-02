@@ -130,7 +130,7 @@ func (i *Interpreter) VisitSpawn(ctx *parser.SpawnContext) interface{} {
 
 	for _, opt := range ctx.AllSpawnOption() {
 		val := i.evalExpr(opt.Expr()).AsFloat()
-		switch strings.ToLower(opt.GetStart().GetText()) {
+		switch spawnOptionName(opt) {
 		case "radius":
 			params.Radius = val
 		case "velocity":
@@ -144,15 +144,17 @@ func (i *Interpreter) VisitSpawn(ctx *parser.SpawnContext) interface{} {
 	return nil
 }
 
-func (i *Interpreter) VisitColor(ctx *parser.ColorContext) interface{} {
-	if ctx.Cor() == nil {
-		return nil
+func spawnOptionName(opt parser.ISpawnOptionContext) string {
+	for _, child := range opt.GetChildren() {
+		if t, ok := child.(antlr.TerminalNode); ok {
+			name := strings.ToLower(t.GetText())
+			switch name {
+			case "radius", "velocity", "acceleration":
+				return name
+			}
+		}
 	}
-	name := strings.ToLower(ctx.Cor().GetText())
-	if err := i.engine.SetColor(name); err != nil {
-		panic(err)
-	}
-	return nil
+	return ""
 }
 
 func (i *Interpreter) VisitBounce(ctx *parser.BounceContext) interface{} {
