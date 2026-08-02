@@ -1,0 +1,1 @@
+Nima é uma linguagem de domínio específico para criação de animações baseadas em partículas. O usuário define curvas paramétricas (shape) e configura o comportamento das partículas por meio de comandos como spawn, converge e wait. O compilador realiza análise léxica, sintática e semântica, produz uma AST e a interpreta para controlar o motor de simulação.

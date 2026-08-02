@@ -1,0 +1,16 @@
+let int n = 200;
+
+shape heart(t) {
+    x = 500 + 15 * (16 * pow(sin(t), 3));
+    y = 400 - 15 * (13 * cos(t) - 5 * cos(2 * t) - 2 * cos(3 * t) - cos(4 * t));
+}
+
+color pink;
+maxVelocity(50);
+bounce true;
+
+spawn(n) radius(40) velocity(80) acceleration(20);
+
+converge heart strength(70);
+
+wait(1);
