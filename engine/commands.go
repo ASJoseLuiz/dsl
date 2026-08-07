@@ -34,7 +34,7 @@ func (e *Engine) Spawn(params SpawnParams) {
 	if params.Acceleration >= 0 {
 		acceleration = params.Acceleration
 	}
-	e.Simulator.Space.Spawn(params.Count, radius, acceleration, velocity, e.Config.Dt)
+	e.Simulator.Space.Spawn(params.Count, radius, acceleration, velocity)
 }
 
 func (e *Engine) RegisterShape(name string, shape Shape) {

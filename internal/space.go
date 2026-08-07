@@ -36,22 +36,21 @@ func (s *Space) SetMaxVelocity(max float64) {
 	}
 }
 
-func (s *Space) Spawn(count int, radius, acceleration, velocity, dt float64) {
+func (s *Space) Spawn(count int, radius, acceleration, velocity float64) {
 	for i := 0; i < count; i++ {
 		vel := vec2d{
 			(rand.Float64()*2 - 1) * velocity,
 			(rand.Float64()*2 - 1) * velocity,
 		}
-		kick := vec2d{
+		accel := vec2d{
 			(rand.Float64()*2 - 1) * acceleration,
 			(rand.Float64()*2 - 1) * acceleration,
 		}
-		vel = Add(vel, kick.Scale(dt))
 
 		s.particles = append(s.particles, Particle{
 			position:     vec2d{rand.Float64() * s.width, rand.Float64() * s.height},
 			velocity:     vel,
-			acceleration: vec2d{},
+			acceleration: accel,
 			radius:       radius,
 		})
 	}
@@ -63,12 +62,13 @@ func (s *Space) SetStrength(strength float64) {
 
 func (s *Space) Update(dt float64) {
 	for i := range s.particles {
-		s.particles[i].acceleration = vec2d{}
 		s.particles[i].Update(dt, s.strength)
-		if s.bounce {
+		if s.bounce && !s.particles[i].IsConverging() {
 			s.particles[i].ApplyBounce(s.width, s.height)
 		}
-		s.particles[i].ApplyVelocityLimit(s.maxVelocity)
+		if s.maxVelocity > 0 && !s.particles[i].IsConverging() {
+			s.particles[i].ApplyVelocityLimit(s.maxVelocity)
+		}
 	}
 }
 
@@ -78,6 +78,8 @@ func (s *Space) Converge(sample func(n int) []Vec2) {
 	for i := range s.particles {
 		s.particles[i].behavior = BehaviorConverge
 		s.particles[i].target = fromVec2(points[i])
+		s.particles[i].velocity = vec2d{}
+		s.particles[i].acceleration = vec2d{}
 	}
 }
 

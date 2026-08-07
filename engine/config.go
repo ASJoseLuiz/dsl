@@ -16,7 +16,7 @@ func DefaultConfig() Config {
 		Width:               1920,
 		Height:              1080,
 		Dt:                  1.0 / 60.0,
-		MaxVelocity:         40,
+		MaxVelocity:         0,
 		DefaultRadius:       6,
 		Strength:            80,
 		InitialAcceleration: 5,

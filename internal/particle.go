@@ -1,5 +1,7 @@
 package internal
 
+import "math"
+
 type Behavior int
 
 const (
@@ -20,7 +22,9 @@ type Particle struct {
 func (p *Particle) Update(dt, strength float64) {
 	switch p.behavior {
 	case BehaviorConverge:
-		p.MoveToward(strength)
+		p.moveTowardArrive(strength, dt)
+		p.position = Add(p.position, p.velocity.Scale(dt))
+		return
 	case BehaviorRandomWalk:
 		p.ApplyRandomWalk()
 	}
@@ -52,7 +56,21 @@ func (p *Particle) ApplyVelocityLimit(max float64) {
 
 func (p *Particle) ApplyRandomWalk() {}
 
-func (p *Particle) MoveToward(strength float64) {
-	direction := Sub(p.target, p.position).Normalize()
-	p.acceleration = direction.Scale(strength)
+func (p *Particle) IsConverging() bool {
+	return p.behavior == BehaviorConverge
+}
+
+func (p *Particle) moveTowardArrive(speed, dt float64) {
+	delta := Sub(p.target, p.position)
+	dist := delta.Length()
+	if dist == 0 {
+		p.velocity = vec2d{}
+		p.acceleration = vec2d{}
+		return
+	}
+
+	dir := delta.Normalize()
+	vel := math.Min(speed, dist/dt)
+	p.velocity = dir.Scale(vel)
+	p.acceleration = vec2d{}
 }
