@@ -9,8 +9,8 @@ import (
 type SpawnParams struct {
 	Count        int
 	Radius       float64
-	Velocity     float64 // -1 = usar default
-	Acceleration float64 // -1 = usar default
+	Velocity     float64
+	Acceleration float64
 }
 
 func (e *Engine) SetBounce(enabled bool) {
